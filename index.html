@@ -2,493 +2,1048 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
   <meta name="theme-color" content="#064e3b" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="NCD Yield Meter" />
-  <title>NCD Yield Meter</title>
-  <link rel="manifest" href="./manifest.json" />
-  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
-  <link rel="apple-touch-icon" href="./icon-192.png" />
+  <title>NCD Yield Meter • SAFENEST</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" href="icon-192.png" />
   <style>
     :root {
-      --bg: #f3f6f5;
+      --bg: #f1f5f3;
       --card: #ffffff;
-      --text: #0f172a;
-      --muted: #64748b;
-      --border: #e2e8f0;
       --emerald-950: #022c22;
       --emerald-900: #064e3b;
+      --emerald-800: #065f46;
       --emerald-700: #047857;
       --emerald-600: #059669;
       --emerald-100: #d1fae5;
       --emerald-50: #ecfdf5;
-      --amber-100: #fef3c7;
-      --amber-800: #92400e;
-      --rose-100: #ffe4e6;
-      --rose-700: #be123c;
-      --radius: 16px;
+      --text-main: #0f172a;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --danger: #dc2626;
+      --danger-bg: #fef2f2;
+      --amber: #b45309;
+      --amber-bg: #fef3c7;
+      --blue: #1d4ed8;
+      --blue-bg: #eff6ff;
+      --shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
     }
-    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-    body {
+
+    * {
+      box-sizing: border-box;
       margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+    }
+
+    body {
       background: var(--bg);
-      color: var(--text);
+      color: var(--text-main);
+      padding: 12px 12px 28px;
       line-height: 1.4;
-      padding-bottom: 32px;
+      -webkit-tap-highlight-color: transparent;
     }
+
     .container {
-      max-width: 520px;
+      max-width: 540px;
       margin: 0 auto;
-      padding: 14px;
     }
-    .topbar {
+
+    /* Header */
+    .app-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+      background: var(--card);
+      padding: 10px 12px;
+      border-radius: 16px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+    }
+
+    .brand-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-logo-wrap {
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      overflow: hidden;
+      flex-shrink: 0;
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .brand-logo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .title-block h1 {
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: var(--text-main);
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+
+    .title-block p {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .safenest-tag {
+      display: inline-block;
+      font-size: 0.65rem;
+      font-weight: 700;
+      color: var(--emerald-800);
+      background: var(--emerald-50);
+      border: 1px solid var(--emerald-100);
+      padding: 1px 6px;
+      border-radius: 6px;
+      letter-spacing: 0.03em;
+      margin-top: 2px;
+    }
+
+    .btn-reset {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 7px 12px;
+      border-radius: 10px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .btn-reset:active {
+      background: #e2e8f0;
+    }
+
+    /* Hero Card */
+    .hero-card {
+      background: linear-gradient(155deg, var(--emerald-800) 0%, var(--emerald-950) 100%);
+      color: #ffffff;
+      border-radius: 20px;
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 10px 24px rgba(6, 78, 59, 0.22);
+    }
+
+    .hero-top-badges {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.13);
+      color: #ecfdf5;
+    }
+
+    .pill .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #34d399;
+    }
+
+    .pill-par {
+      background: rgba(255, 255, 255, 0.12);
+      color: #d1fae5;
+    }
+
+    .hero-main-rate {
+      font-size: 2.35rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.08;
+      margin-bottom: 4px;
+    }
+
+    .hero-main-rate span {
+      font-size: 1.15rem;
+      font-weight: 600;
+      opacity: 0.92;
+    }
+
+    .hero-subline {
+      font-size: 0.84rem;
+      color: #a7f3d0;
+      font-weight: 600;
+      margin-bottom: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+
+    .hero-subline .mode-note {
+      font-size: 0.74rem;
+      color: rgba(236, 253, 245, 0.75);
+      font-weight: 400;
+    }
+
+    .stat-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9px;
+    }
+
+    .stat-box {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 13px;
+      padding: 10px 12px;
+    }
+
+    .stat-label {
+      font-size: 0.65rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: rgba(236, 253, 245, 0.72);
+      font-weight: 700;
+      margin-bottom: 3px;
+    }
+
+    .stat-val {
+      font-size: 1.06rem;
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    .stat-val.mint {
+      color: #6ee7b7;
+    }
+
+    .stat-val.neg {
+      color: #fca5a5;
+    }
+
+    .stat-sub {
+      font-size: 0.7rem;
+      color: #a7f3d0;
+      margin-top: 2px;
+      font-weight: 600;
+    }
+
+    .hero-actions {
+      margin-top: 12px;
+      display: flex;
+      gap: 8px;
+    }
+
+    .btn-add-compare {
+      width: 100%;
+      background: #10b981;
+      color: #022c22;
+      border: none;
+      border-radius: 11px;
+      padding: 10px 14px;
+      font-size: 0.85rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.08s ease;
+    }
+
+    .btn-add-compare:active {
+      transform: scale(0.99);
+      background: #34d399;
+    }
+
+    /* Cards */
+    .card {
+      background: var(--card);
+      border-radius: 18px;
+      padding: 15px;
+      margin-bottom: 13px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+    }
+
+    .card-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
       margin-bottom: 12px;
       gap: 8px;
     }
-    .brand h1 {
-      margin: 0;
-      font-size: 1.25rem;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      color: var(--emerald-950);
-    }
-    .brand p {
-      margin: 2px 0 0;
-      font-size: 0.76rem;
-      color: var(--muted);
-    }
-    .top-actions {
-      display: flex;
-      gap: 6px;
-      align-items: center;
-    }
-    .btn-sm {
-      border: 1px solid var(--border);
-      background: var(--card);
-      color: var(--emerald-900);
-      font-weight: 600;
-      font-size: 0.78rem;
-      padding: 7px 12px;
-      border-radius: 999px;
-      cursor: pointer;
-    }
-    .btn-sm:active { transform: scale(0.97); }
-    .btn-install {
-      background: var(--emerald-700);
-      color: #ffffff;
-      border-color: var(--emerald-700);
-      display: none;
-    }
 
-    /* Hero Summary Card */
-    .hero {
-      background: linear-gradient(145deg, #065f46 0%, #064e3b 48%, #022c22 100%);
-      color: #ffffff;
-      border-radius: 22px;
-      padding: 18px;
-      box-shadow: 0 10px 24px rgba(2, 44, 34, 0.18);
-      margin-bottom: 14px;
-    }
-    .hero-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 10px;
-    }
-    .pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: rgba(255, 255, 255, 0.13);
-      padding: 5px 11px;
-      border-radius: 999px;
-      font-size: 0.74rem;
-      font-weight: 600;
-      color: #ecfdf5;
-    }
-    .dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: #34d399;
-    }
-    .ytm-main {
-      font-size: 2.35rem;
-      font-weight: 800;
-      letter-spacing: -0.03em;
-      line-height: 1.1;
-      margin: 4px 0 2px;
-    }
-    .ytm-main span {
-      font-size: 1rem;
-      font-weight: 600;
-      opacity: 0.88;
-    }
-    .ytm-sub {
-      font-size: 0.78rem;
-      color: #a7f3d0;
-      margin-bottom: 14px;
-    }
-    .metrics-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 9px;
-    }
-    .metric-box {
-      background: rgba(255, 255, 255, 0.09);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 13px;
-      padding: 10px 12px;
-    }
-    .metric-label {
-      font-size: 0.68rem;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: #a7f3d0;
-      margin-bottom: 3px;
-    }
-    .metric-val {
-      font-size: 1.02rem;
-      font-weight: 700;
-      color: #ffffff;
-    }
-    .metric-val.highlight { color: #6ee7b7; }
-    .metric-val.loss { color: #fda4af; }
-
-    /* Cards & Form Controls */
-    .card {
-      background: var(--card);
-      border-radius: var(--radius);
-      padding: 16px;
-      border: 1px solid var(--border);
-      margin-bottom: 12px;
-      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
-    }
     .card-title {
-      font-size: 0.85rem;
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .badge-soft {
+      font-size: 0.72rem;
       font-weight: 700;
-      color: var(--emerald-950);
-      margin: 0 0 12px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--amber-bg);
+      color: var(--amber);
+    }
+
+    .badge-soft.green {
+      background: var(--emerald-50);
+      color: var(--emerald-800);
+    }
+
+    /* Form Elements */
+    .field {
+      margin-bottom: 11px;
+      position: relative;
+    }
+
+    .field:last-child {
+      margin-bottom: 0;
+    }
+
+    .field label {
       display: flex;
       justify-content: space-between;
       align-items: center;
-    }
-    .field {
-      margin-bottom: 12px;
-    }
-    .field:last-child { margin-bottom: 0; }
-    label {
-      display: block;
-      font-size: 0.77rem;
-      font-weight: 600;
+      font-size: 0.78rem;
+      font-weight: 700;
       color: #334155;
       margin-bottom: 5px;
     }
-    .hint {
-      font-weight: 400;
-      color: var(--muted);
+
+    .field label .hint {
+      font-weight: 500;
+      color: var(--text-muted);
       font-size: 0.72rem;
     }
+
     input[type="text"],
     input[type="number"],
     input[type="date"],
     select {
       width: 100%;
-      padding: 10px 12px;
-      border: 1.5px solid var(--border);
+      height: 42px;
+      padding: 0 12px;
+      border: 1.5px solid #cbd5e1;
       border-radius: 11px;
-      font-size: 0.94rem;
-      font-family: inherit;
-      color: var(--text);
-      background: #f8fafc;
-      outline: none;
-      transition: border-color 0.15s, background 0.15s;
-    }
-    input:focus, select:focus {
-      border-color: var(--emerald-600);
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text-main);
       background: #ffffff;
+      outline: none;
+      transition: border-color 0.15s ease;
     }
-    .row-2 {
+
+    input:focus,
+    select:focus {
+      border-color: var(--emerald-600);
+      box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.12);
+    }
+
+    .grid-2 {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 10px;
     }
-    .seg-control {
+
+    /* ISIN Dropdown & Exchange Badges */
+    .isin-suggestions {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      background: #ffffff;
+      border: 1.5px solid var(--emerald-600);
+      border-radius: 12px;
+      margin-top: 4px;
+      max-height: 220px;
+      overflow-y: auto;
+      z-index: 40;
+      box-shadow: 0 12px 24px rgba(15, 23, 42, 0.15);
+      display: none;
+    }
+
+    .isin-suggestions.open {
+      display: block;
+    }
+
+    .isin-item {
+      padding: 9px 12px;
+      border-bottom: 1px solid #f1f5f9;
+      cursor: pointer;
+    }
+
+    .isin-item:last-child {
+      border-bottom: none;
+    }
+
+    .isin-item:hover,
+    .isin-item:active {
+      background: var(--emerald-50);
+    }
+
+    .isin-item-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--emerald-900);
+    }
+
+    .isin-item-sub {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .symbol-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 7px;
+      padding: 7px 10px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+
+    .symbol-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .sym-pill {
+      font-size: 0.73rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 7px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      border: 1px solid transparent;
+    }
+
+    .sym-pill.nse {
+      background: var(--blue-bg);
+      color: var(--blue);
+      border-color: #bfdbfe;
+    }
+
+    .sym-pill.bse {
+      background: var(--amber-bg);
+      color: var(--amber);
+      border-color: #fde68a;
+    }
+
+    .sym-pill.empty {
+      background: #f1f5f9;
+      color: var(--text-muted);
+      cursor: default;
+    }
+
+    .btn-mini {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 7px;
+      border: 1px solid var(--emerald-600);
+      background: var(--emerald-50);
+      color: var(--emerald-800);
+      cursor: pointer;
+    }
+
+    .btn-mini:active {
+      background: var(--emerald-100);
+    }
+
+    /* Segmented Toggle */
+    .segmented {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      background: #eef2f6;
+      background: #f1f5f9;
       padding: 3px;
       border-radius: 11px;
-      gap: 3px;
-      margin-bottom: 10px;
+      border: 1px solid var(--border);
     }
+
     .seg-btn {
       border: none;
       background: transparent;
       padding: 8px 6px;
-      border-radius: 9px;
-      font-size: 0.78rem;
-      font-weight: 600;
-      color: #475569;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      border-radius: 8px;
       cursor: pointer;
     }
+
     .seg-btn.active {
       background: #ffffff;
       color: var(--emerald-900);
-      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
     }
+
+    /* Quick Price Steppers & Sensitivity */
+    .stepper-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin-top: 6px;
+    }
+
+    .step-btn {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 5px 0;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: #334155;
+      cursor: pointer;
+    }
+
+    .step-btn:active {
+      background: var(--emerald-50);
+      border-color: var(--emerald-600);
+      color: var(--emerald-900);
+    }
+
+    .sensitivity-bar {
+      margin-top: 9px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 7px 9px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      text-align: center;
+    }
+
+    .sens-cell {
+      padding: 4px;
+      border-radius: 7px;
+      cursor: pointer;
+    }
+
+    .sens-cell.current {
+      background: var(--emerald-50);
+      border: 1px solid var(--emerald-100);
+    }
+
+    .sens-price {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+
+    .sens-rate {
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--emerald-800);
+    }
+
+    /* Outflow Bar */
     .outflow-bar {
+      margin-top: 11px;
+      background: var(--emerald-50);
+      border: 1px solid var(--emerald-100);
+      border-radius: 11px;
+      padding: 10px 13px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      background: var(--emerald-50);
-      border: 1px solid var(--emerald-100);
-      border-radius: 10px;
-      padding: 9px 12px;
-      margin-top: 10px;
+    }
+
+    .outflow-bar span:first-child {
       font-size: 0.82rem;
-    }
-    .outflow-bar strong {
+      font-weight: 700;
       color: var(--emerald-900);
-      font-size: 0.94rem;
     }
-    .sub-info {
+
+    .outflow-bar span:last-child {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--emerald-800);
+    }
+
+    .accrued-note {
       font-size: 0.73rem;
-      color: var(--muted);
+      color: var(--emerald-800);
       margin-top: 5px;
-    }
-    .alert-box {
-      background: var(--rose-100);
-      color: var(--rose-700);
-      border-radius: 10px;
-      padding: 9px 12px;
-      font-size: 0.8rem;
       font-weight: 600;
-      margin-bottom: 12px;
       display: none;
     }
 
-    /* Cash Flow Table */
+    /* Tables */
     .table-wrap {
       overflow-x: auto;
       -webkit-overflow-scrolling: touch;
-      margin: 0 -4px;
-      padding: 0 4px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
     }
+
     table {
       width: 100%;
       border-collapse: collapse;
       font-size: 0.78rem;
+      white-space: nowrap;
     }
+
     th {
-      text-align: right;
-      padding: 8px 6px;
-      border-bottom: 1.5px solid var(--border);
-      color: var(--muted);
-      font-weight: 700;
-      font-size: 0.71rem;
-      text-transform: uppercase;
-      white-space: nowrap;
-    }
-    th:first-child, td:first-child { text-align: left; }
-    td {
-      text-align: right;
-      padding: 8px 6px;
-      border-bottom: 1px solid #f1f5f9;
-      white-space: nowrap;
-      font-variant-numeric: tabular-nums;
-    }
-    tr.outflow-row td { color: var(--rose-700); font-weight: 600; }
-    tfoot td {
-      font-weight: 800;
-      border-top: 2px solid var(--border);
-      border-bottom: none;
-      color: var(--emerald-950);
       background: #f8fafc;
-      padding-top: 10px;
-      padding-bottom: 10px;
+      color: var(--text-muted);
+      font-weight: 700;
+      text-transform: uppercase;
+      font-size: 0.67rem;
+      letter-spacing: 0.04em;
+      padding: 8px 9px;
+      text-align: right;
+      border-bottom: 1px solid var(--border);
     }
-    .badge-tax {
-      font-size: 0.7rem;
-      background: var(--amber-100);
-      color: var(--amber-800);
-      padding: 2px 7px;
-      border-radius: 999px;
+
+    th:first-child,
+    td:first-child {
+      text-align: left;
+    }
+
+    td {
+      padding: 8px 9px;
+      border-bottom: 1px solid #f1f5f9;
+      text-align: right;
       font-weight: 600;
+      color: var(--text-main);
     }
-    footer {
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    tr.buy-row td {
+      color: var(--danger);
+    }
+
+    tr.total-row td {
+      background: #f8fafc;
+      font-weight: 800;
+      border-top: 1.5px solid var(--border);
+    }
+
+    .pos-val {
+      color: var(--emerald-700);
+      font-weight: 700;
+    }
+
+    /* Daily Comparison Report */
+    .report-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 10px;
+    }
+
+    .btn-action {
+      flex: 1;
+      min-width: 110px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      color: var(--text-main);
       text-align: center;
-      font-size: 0.73rem;
-      color: var(--muted);
-      margin-top: 16px;
-      padding: 0 8px;
+    }
+
+    .btn-action.whatsapp {
+      background: #dcfce7;
+      border-color: #86efac;
+      color: #166534;
+    }
+
+    .btn-action.csv {
+      background: var(--blue-bg);
+      border-color: #bfdbfe;
+      color: var(--blue);
+    }
+
+    .btn-action.danger {
+      background: var(--danger-bg);
+      border-color: #fecaca;
+      color: var(--danger);
+      flex: 0 0 auto;
+      min-width: auto;
+    }
+
+    .empty-report {
+      text-align: center;
+      padding: 18px 12px;
+      color: var(--text-muted);
+      font-size: 0.8rem;
+      background: #f8fafc;
+      border-radius: 12px;
+      border: 1px dashed #cbd5e1;
+    }
+
+    .comp-row {
+      cursor: pointer;
+    }
+
+    .comp-row:hover {
+      background: var(--emerald-50);
+    }
+
+    .del-row-btn {
+      background: none;
+      border: none;
+      color: var(--danger);
+      font-weight: 800;
+      font-size: 0.95rem;
+      cursor: pointer;
+      padding: 2px 6px;
+    }
+
+    /* Footer */
+    .app-footer {
+      margin-top: 18px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+
+    .dev-credit {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 8px;
+    }
+
+    .contact-pills {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .contact-link {
+      text-decoration: none;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .contact-link.call {
+      background: var(--emerald-50);
+      color: var(--emerald-900);
+      border: 1px solid var(--emerald-100);
+    }
+
+    .contact-link.wa {
+      background: #dcfce7;
+      color: #166534;
+      border: 1px solid #86efac;
+    }
+
+    .disclaimer {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%) translateY(80px);
+      background: #0f172a;
+      color: #ffffff;
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+      opacity: 0;
+      transition: all 0.22s ease;
+      z-index: 100;
+      pointer-events: none;
+      white-space: nowrap;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
     }
   </style>
 </head>
 <body>
   <div class="container">
-    <div class="topbar">
-      <div class="brand">
-        <h1>NCD Yield Meter</h1>
-        <p>Indian Secondary Market &bull; Actual/365 XIRR</p>
-      </div>
-      <div class="top-actions">
-        <button type="button" id="installBtn" class="btn-sm btn-install">Install App</button>
-        <button type="button" id="resetBtn" class="btn-sm">Reset</button>
-      </div>
-    </div>
-
-    <div id="errorBox" class="alert-box"></div>
-
-    <!-- Hero Summary -->
-    <div class="hero">
-      <div class="hero-top">
-        <div class="pill"><span class="dot"></span> Pre-Tax YTM (XIRR)</div>
-        <div class="pill" id="priceStatusBadge">At Par</div>
-      </div>
-      <div class="ytm-main"><span id="preTaxYtm">--</span> <span>% p.a.</span></div>
-      <div class="ytm-sub" id="ytmSubtitle">Exact Actual/365 annualized return</div>
-
-      <div class="metrics-grid">
-        <div class="metric-box">
-          <div class="metric-label">Post-Tax YTM</div>
-          <div class="metric-val highlight" id="postTaxYtm">--% p.a.</div>
+    <!-- Header with SafeNest Logo -->
+    <header class="app-header">
+      <div class="brand-left">
+        <div class="brand-logo-wrap">
+          <img
+            id="brandLogo"
+            src="safenest-logo.jpg"
+            alt="SAFENEST Mutual Fund Solutions"
+            onerror="if(!this.dataset.triedPng){this.dataset.triedPng='1';this.src='safenest-logo.png';}else{this.outerHTML='<svg width=\'34\' height=\'34\' viewBox=\'0 0 36 36\' fill=\'none\' xmlns=\'http://www.w3.org/2000/svg\'><path d=\'M5 10C12 11 22 9 30 4M30 4L25 4M30 4L29 9\' stroke=\'#78350f\' stroke-width=\'2.4\' stroke-linecap=\'round\' stroke-linejoin=\'round\'/><path d=\'M18 9C13 15 11 20 11 24C11 28.4 14.1 31 18 31C21.9 31 25 28.4 25 24C25 20 23 15 18 9Z\' fill=\'#fef3c7\' stroke=\'#92400e\' stroke-width=\'2\'/><circle cx=\'16.5\' cy=\'24.5\' r=\'1.8\' fill=\'#064e3b\'/><circle cx=\'19.8\' cy=\'24.5\' r=\'1.8\' fill=\'#064e3b\'/></svg>';}"
+          />
         </div>
-        <div class="metric-box">
-          <div class="metric-label">Days to Maturity</div>
-          <div class="metric-val" id="daysToMaturity">--</div>
-        </div>
-        <div class="metric-box">
-          <div class="metric-label">Total Interest</div>
-          <div class="metric-val" id="totalInterest">--</div>
-        </div>
-        <div class="metric-box">
-          <div class="metric-label">Total Inflow</div>
-          <div class="metric-val" id="totalInflow">--</div>
-        </div>
-        <div class="metric-box">
-          <div class="metric-label">Net Profit (Pre-Tax)</div>
-          <div class="metric-val highlight" id="netProfit">--</div>
-        </div>
-        <div class="metric-box">
-          <div class="metric-label">Cap. Gain / Loss</div>
-          <div class="metric-val" id="capGainLoss">--</div>
+        <div class="title-block">
+          <h1>NCD Yield Meter</h1>
+          <p>Indian Secondary Market • Actual/365</p>
+          <span class="safenest-tag">SAFENEST Mutual Fund Solutions</span>
         </div>
       </div>
-    </div>
+      <button type="button" class="btn-reset" id="resetBtn">Reset</button>
+    </header>
 
-    <!-- Purchase Details -->
-    <div class="card">
-      <div class="card-title">Purchase Details</div>
+    <!-- Top Yield Card (Simple Annualized Return as Hero Figure) -->
+    <section class="hero-card" aria-live="polite">
+      <div class="hero-top-badges">
+        <span class="pill"><span class="dot"></span> Simple Annualized (Pre-Tax)</span>
+        <span class="pill pill-par" id="parBadge">Premium (+89.2%)</span>
+      </div>
+
+      <div class="hero-main-rate" id="heroSimplePre">13.89 <span>% p.a.</span></div>
+
+      <div class="hero-subline">
+        <span id="heroXirrPre">Pre-Tax YTM (XIRR): 14.46% p.a.</span>
+        <span class="mode-note" id="heroModeDesc">Zero-coupon / cumulative • Actual/365</span>
+      </div>
+
+      <div class="stat-grid">
+        <div class="stat-box">
+          <div class="stat-label">POST-TAX SIMPLE</div>
+          <div class="stat-val mint" id="statSimplePost">11.11% p.a.</div>
+          <div class="stat-sub" id="statXirrPost">XIRR: 11.48% p.a.</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">DAYS TO MATURITY</div>
+          <div class="stat-val" id="statDays">150 days (0.41 yrs)</div>
+          <div class="stat-sub" id="statMatShort">Mat: 01 May 2027</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">TOTAL INTEREST</div>
+          <div class="stat-val" id="statInterest">₹0.00</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">TOTAL INFLOW</div>
+          <div class="stat-val" id="statInflow">₹2,000.00</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">NET PROFIT (PRE-TAX)</div>
+          <div class="stat-val mint" id="statNetProfit">+₹108.00</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">CAP. GAIN / LOSS</div>
+          <div class="stat-val mint" id="statCapGain">+₹108.00</div>
+        </div>
+      </div>
+
+      <div class="hero-actions">
+        <button type="button" class="btn-add-compare" id="addCompareBtn">
+          + Add to Today's Comparison Report
+        </button>
+      </div>
+    </section>
+
+    <!-- Purchase Details & ISIN Lookup -->
+    <section class="card">
+      <div class="card-header">
+        <h2 class="card-title">Purchase Details &amp; ISIN Auto-Fill</h2>
+        <span class="badge-soft green" id="isinDbCount">Master Ready</span>
+      </div>
+
       <div class="field">
-        <label for="ncdName">NCD Name / ISIN <span class="hint">(Optional)</span></label>
-        <input type="text" id="ncdName" placeholder="e.g., IIFL Home Finance / INE477L07AC" />
+        <label for="ncdSearch">
+          <span>NCD Name / ISIN</span>
+          <span class="hint">Type ISIN or issuer to auto-fill</span>
+        </label>
+        <input
+          type="text"
+          id="ncdSearch"
+          autocomplete="off"
+          placeholder="e.g., INE477L07AO7 or IIFL Home Finance"
+        />
+        <div class="isin-suggestions" id="isinSuggestions"></div>
+
+        <!-- Separate BSE & NSE Symbol Strip -->
+        <div class="symbol-strip">
+          <div class="symbol-badges">
+            <span class="sym-pill empty" id="nseBadge" title="Tap to copy NSE symbol">NSE: —</span>
+            <span class="sym-pill empty" id="bseBadge" title="Tap to copy BSE symbol">BSE: —</span>
+          </div>
+          <button type="button" class="btn-mini" id="saveIsinBtn" title="Save current ISIN & terms to phone memory">
+            + Save ISIN
+          </button>
+        </div>
       </div>
 
       <div class="field">
         <label>Purchase Price Mode</label>
-        <div class="seg-control">
-          <button type="button" class="seg-btn active" id="modeDirty">Dirty Price (NSE/BSE)</button>
-          <button type="button" class="seg-btn" id="modeClean">Clean Price</button>
+        <div class="segmented" role="group" aria-label="Purchase Price Mode">
+          <button type="button" class="seg-btn active" id="modeDirtyBtn" data-mode="dirty">Dirty Price (NSE/BSE)</button>
+          <button type="button" class="seg-btn" id="modeCleanBtn" data-mode="clean">Clean Price</button>
         </div>
-        <div class="row-2">
-          <div>
-            <label for="price">Price / NCD (&#8377;)</label>
-            <input type="number" id="price" step="0.01" min="0.01" value="1000" />
-          </div>
-          <div>
-            <label for="qty">Quantity</label>
-            <input type="number" id="qty" step="1" min="1" value="1" />
-          </div>
-        </div>
-        <div class="outflow-bar">
-          <span id="outflowLabel">Total Investment Outflow</span>
-          <strong id="totalOutflow">&#8377;1,000.00</strong>
-        </div>
-        <div class="sub-info" id="accruedInfo" style="display:none;"></div>
       </div>
-    </div>
 
-    <!-- Bond Terms & Dates -->
-    <div class="card">
-      <div class="card-title">NCD Terms &amp; Dates</div>
-
-      <div class="row-2 field">
-        <div>
-          <label for="faceValue">Face Value (&#8377;)</label>
-          <input type="number" id="faceValue" step="1" min="1" value="1000" />
+      <div class="grid-2">
+        <div class="field">
+          <label for="priceInput">Price / NCD (₹)</label>
+          <input type="number" id="priceInput" step="0.01" min="0" value="1892" inputmode="decimal" />
+          <div class="stepper-row">
+            <button type="button" class="step-btn" data-step="-5">-5</button>
+            <button type="button" class="step-btn" data-step="-1">-1</button>
+            <button type="button" class="step-btn" data-step="1">+1</button>
+            <button type="button" class="step-btn" data-step="5">+5</button>
+          </div>
         </div>
-        <div>
-          <label for="couponRate">Coupon Rate (% p.a.)</label>
-          <input type="number" id="couponRate" step="0.01" min="0" value="11.00" />
+        <div class="field">
+          <label for="qtyInput">Quantity</label>
+          <input type="number" id="qtyInput" step="1" min="1" value="1" inputmode="numeric" />
+        </div>
+      </div>
+
+      <!-- Quick Price Sensitivity Bar -->
+      <div class="sensitivity-bar" id="sensitivityBar" title="Tap a price to apply it">
+        <div class="sens-cell" id="sensLow">
+          <div class="sens-price">₹1,887 (-5)</div>
+          <div class="sens-rate">14.59%</div>
+        </div>
+        <div class="sens-cell current" id="sensMid">
+          <div class="sens-price">₹1,892 (Now)</div>
+          <div class="sens-rate">13.89%</div>
+        </div>
+        <div class="sens-cell" id="sensHigh">
+          <div class="sens-price">₹1,897 (+5)</div>
+          <div class="sens-rate">13.19%</div>
+        </div>
+      </div>
+
+      <div class="accrued-note" id="accruedNote"></div>
+
+      <div class="outflow-bar">
+        <span>Total Investment Outflow</span>
+        <span id="outflowDisplay">₹1,892.00</span>
+      </div>
+    </section>
+
+    <!-- NCD Terms & Dates -->
+    <section class="card">
+      <div class="card-header">
+        <h2 class="card-title">NCD Terms, Symbols &amp; Dates</h2>
+      </div>
+
+      <div class="grid-2">
+        <div class="field">
+          <label for="faceValueInput">Face Value (₹)</label>
+          <input type="number" id="faceValueInput" step="1" min="1" value="1000" inputmode="decimal" />
+        </div>
+        <div class="field">
+          <label for="couponInput">Coupon Rate (% p.a.)</label>
+          <input type="number" id="couponInput" step="0.01" min="0" value="0" inputmode="decimal" />
         </div>
       </div>
 
       <div class="field">
-        <label for="frequency">Payout Frequency</label>
-        <select id="frequency">
-          <option value="12" selected>Monthly</option>
-          <option value="4">Quarterly</option>
-          <option value="2">Half-Yearly</option>
-          <option value="1">Annual</option>
-          <option value="0">Cumulative / Zero-Coupon</option>
+        <label for="freqSelect">Payout Frequency</label>
+        <select id="freqSelect">
+          <option value="cumulative" selected>Cumulative / Zero-Coupon</option>
+          <option value="annual">Annual</option>
+          <option value="semiannual">Semi-Annual</option>
+          <option value="quarterly">Quarterly</option>
+          <option value="monthly">Monthly</option>
         </select>
       </div>
 
-      <div class="field" id="dayCountField">
-        <label>Interest Day-Count Basis</label>
-        <div class="seg-control">
-          <button type="button" class="seg-btn active" id="basisActual">Actual/Actual (SEBI)</button>
-          <button type="button" class="seg-btn" id="basisEqual">Equal Periods (30/360)</button>
+      <div class="grid-2">
+        <div class="field">
+          <label for="purchaseDateInput">Purchase Date</label>
+          <input type="date" id="purchaseDateInput" value="2026-12-02" />
+        </div>
+        <div class="field">
+          <label for="maturityDateInput">Maturity Date</label>
+          <input type="date" id="maturityDateInput" value="2027-05-01" />
         </div>
       </div>
 
-      <div class="row-2 field">
-        <div>
-          <label for="purchaseDate">Purchase Date</label>
-          <input type="date" id="purchaseDate" />
+      <div class="grid-2">
+        <div class="field">
+          <label for="redemptionInput">Redemption / NCD (₹)</label>
+          <input type="number" id="redemptionInput" step="0.01" min="0" value="2000" inputmode="decimal" />
         </div>
-        <div>
-          <label for="maturityDate">Maturity Date</label>
-          <input type="date" id="maturityDate" />
+        <div class="field">
+          <label for="brokerageInput">Brokerage &amp; Charges (₹)</label>
+          <input type="number" id="brokerageInput" step="0.01" min="0" value="0" inputmode="decimal" />
         </div>
       </div>
 
-      <div class="field" id="nextPayoutField">
-        <label for="nextPayoutDate">Next Interest Payout Date <span class="hint">(Editable)</span></label>
-        <input type="date" id="nextPayoutDate" />
-        <div class="sub-info">Auto-filled from Maturity Date &amp; Frequency. Edit if your NCD pays on a different date.</div>
-      </div>
-
-      <div class="row-2 field">
-        <div>
-          <label for="redemptionValue">Redemption / NCD (&#8377;)</label>
-          <input type="number" id="redemptionValue" step="0.01" min="1" value="1000" />
+      <div class="grid-2">
+        <div class="field">
+          <label for="nseSymbolInput">NSE Symbol <span class="hint">Separate</span></label>
+          <input type="text" id="nseSymbolInput" placeholder="e.g., IIFL-N6" />
         </div>
-        <div>
-          <label for="charges">Brokerage &amp; Charges (&#8377;)</label>
-          <input type="number" id="charges" step="0.01" min="0" value="0" />
+        <div class="field">
+          <label for="bseSymbolInput">BSE Symbol / Code <span class="hint">Separate</span></label>
+          <input type="text" id="bseSymbolInput" placeholder="e.g., 938452" />
         </div>
       </div>
-    </div>
+    </section>
 
     <!-- Taxation -->
-    <div class="card">
-      <div class="card-title">
-        <span>Taxation (Post-Tax YTM)</span>
-        <span class="badge-tax" id="cgTaxBadge">LTCG 12.5%</span>
+    <section class="card">
+      <div class="card-header">
+        <h2 class="card-title">Taxation (Post-Tax Returns)</h2>
+        <span class="badge-soft" id="capGainBadge">STCG 20%</span>
       </div>
-      <div class="row-2">
-        <div>
-          <label for="taxSlab">Interest Tax Slab</label>
-          <select id="taxSlab">
-            <option value="0">0% (Exempt / Nil)</option>
+
+      <div class="grid-2">
+        <div class="field">
+          <label for="slabSelect">Interest Tax Slab</label>
+          <select id="slabSelect">
+            <option value="0">0% (Exempt)</option>
             <option value="5">5%</option>
             <option value="10">10%</option>
             <option value="15">15%</option>
@@ -496,586 +1051,1143 @@
             <option value="30">30%</option>
           </select>
         </div>
-        <div>
-          <label for="cgMode">Listed NCD Cap. Gains</label>
-          <select id="cgMode">
-            <option value="auto" selected>Auto (&gt;12m: 12.5%, &le;12m: Slab)</option>
-            <option value="slab">Always at Slab Rate</option>
-            <option value="none">Ignore Cap. Gains Tax</option>
+        <div class="field">
+          <label for="cgModeSelect">Listed NCD Cap. Gains</label>
+          <select id="cgModeSelect">
+            <option value="auto" selected>Auto (&gt;12m: 12.5%)</option>
+            <option value="stcg20">STCG 20%</option>
+            <option value="slab">Tax Slab Rate</option>
+            <option value="ltcg125">LTCG 12.5%</option>
+            <option value="exempt">Exempt (0%)</option>
           </select>
         </div>
       </div>
-    </div>
+    </section>
 
     <!-- Cash Flow Schedule -->
-    <div class="card">
-      <div class="card-title">
-        <span>Cash Flow Schedule</span>
-        <span class="hint" id="payoutCountLabel">0 payouts</span>
+    <section class="card">
+      <div class="card-header">
+        <h2 class="card-title">Cash Flow Schedule</h2>
+        <span class="badge-soft green" id="payoutCountBadge">1 payout</span>
       </div>
+
       <div class="table-wrap">
         <table>
           <thead>
             <tr>
-              <th>Date</th>
-              <th>Days</th>
-              <th>Interest (&#8377;)</th>
-              <th>Principal (&#8377;)</th>
-              <th>Net Flow (&#8377;)</th>
+              <th>DATE</th>
+              <th>DAYS</th>
+              <th>INTEREST (₹)</th>
+              <th>PRINCIPAL (₹)</th>
+              <th>NET FLOW (₹)</th>
             </tr>
           </thead>
-          <tbody id="scheduleBody"></tbody>
-          <tfoot id="scheduleFoot"></tfoot>
+          <tbody id="cashflowBody"></tbody>
         </table>
       </div>
-    </div>
+    </section>
 
-    <footer>
-      NCD Yield Meter &bull; Offline-ready calculator for Indian secondary-market NCDs.
+    <!-- Daily Comparison Report -->
+    <section class="card" id="comparisonSection">
+      <div class="card-header">
+        <h2 class="card-title">Daily Comparison Report</h2>
+        <span class="badge-soft green" id="compareCountBadge">0 shortlisted</span>
+      </div>
+
+      <div class="report-toolbar">
+        <button type="button" class="btn-action whatsapp" id="copyWaReportBtn">Copy WhatsApp Report</button>
+        <button type="button" class="btn-action csv" id="exportCsvBtn">Export CSV</button>
+        <button type="button" class="btn-action danger" id="clearCompareBtn">Clear</button>
+      </div>
+
+      <div id="comparisonContainer">
+        <div class="empty-report">
+          No NCDs added yet. Enter an NCD above and tap <strong>“+ Add to Today's Comparison Report”</strong> during market hours to rank opportunities by Simple &amp; XIRR yields.
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer with Attribution & Clickable Contact -->
+    <footer class="app-footer">
+      <div class="dev-credit">Developed with the assistance of Gemini by Anish Kumar K H</div>
+      <div class="contact-pills">
+        <a href="tel:+919495409683" class="contact-link call">📞 Call: 9495409683</a>
+        <a
+          href="https://wa.me/919495409683?text=Hello%20Anish%2C%20I%20checked%20the%20SAFENEST%20NCD%20Yield%20Meter."
+          target="_blank"
+          rel="noopener"
+          class="contact-link wa"
+        >💬 WhatsApp: 9495409683</a>
+      </div>
+      <p class="disclaimer">
+        SAFENEST Mutual Fund Solutions • Offline-ready calculator for Indian secondary-market NCDs.
+        Indicative calculations only; verify coupon dates, accrued interest, and call/put terms with NSE/BSE offer documents before investing.
+      </p>
     </footer>
   </div>
 
+  <div class="toast" id="toast"></div>
+
   <script>
     (function () {
-      'use strict';
+      // Built-in starter ISIN records (users can save unlimited new ISINs to localStorage or add ncd_master.json)
+      const DEFAULT_ISIN_MASTER = [
+        {
+          isin: "INE477L07AO7",
+          name: "IIFL Home Finance Ltd",
+          nse: "",
+          bse: "",
+          faceValue: 1000,
+          coupon: 8.5,
+          freq: "cumulative",
+          maturityDate: "2027-01-03",
+          redemption: 1085
+        }
+      ];
 
-      // --- Helpers ---
-      const $ = (id) => document.getElementById(id);
-      const MS_DAY = 86400000;
+      const STORAGE_ISIN_KEY = "safenest_ncd_isin_db_v1";
+      const STORAGE_COMPARE_KEY = "safenest_ncd_daily_compare_v1";
 
-      function round2(n) {
-        return Math.round((n + Number.EPSILON) * 100) / 100;
+      let isinMaster = loadIsinMaster();
+      let comparisonList = loadComparisonList();
+      let priceMode = "dirty"; // 'dirty' | 'clean'
+      let lastCalcResult = null;
+
+      // DOM elements
+      const el = {
+        ncdSearch: document.getElementById("ncdSearch"),
+        isinSuggestions: document.getElementById("isinSuggestions"),
+        isinDbCount: document.getElementById("isinDbCount"),
+        nseBadge: document.getElementById("nseBadge"),
+        bseBadge: document.getElementById("bseBadge"),
+        saveIsinBtn: document.getElementById("saveIsinBtn"),
+        modeDirtyBtn: document.getElementById("modeDirtyBtn"),
+        modeCleanBtn: document.getElementById("modeCleanBtn"),
+        priceInput: document.getElementById("priceInput"),
+        qtyInput: document.getElementById("qtyInput"),
+        sensLow: document.getElementById("sensLow"),
+        sensMid: document.getElementById("sensMid"),
+        sensHigh: document.getElementById("sensHigh"),
+        accruedNote: document.getElementById("accruedNote"),
+        outflowDisplay: document.getElementById("outflowDisplay"),
+        faceValueInput: document.getElementById("faceValueInput"),
+        couponInput: document.getElementById("couponInput"),
+        freqSelect: document.getElementById("freqSelect"),
+        purchaseDateInput: document.getElementById("purchaseDateInput"),
+        maturityDateInput: document.getElementById("maturityDateInput"),
+        redemptionInput: document.getElementById("redemptionInput"),
+        brokerageInput: document.getElementById("brokerageInput"),
+        nseSymbolInput: document.getElementById("nseSymbolInput"),
+        bseSymbolInput: document.getElementById("bseSymbolInput"),
+        slabSelect: document.getElementById("slabSelect"),
+        cgModeSelect: document.getElementById("cgModeSelect"),
+        capGainBadge: document.getElementById("capGainBadge"),
+        parBadge: document.getElementById("parBadge"),
+        heroSimplePre: document.getElementById("heroSimplePre"),
+        heroXirrPre: document.getElementById("heroXirrPre"),
+        heroModeDesc: document.getElementById("heroModeDesc"),
+        statSimplePost: document.getElementById("statSimplePost"),
+        statXirrPost: document.getElementById("statXirrPost"),
+        statDays: document.getElementById("statDays"),
+        statMatShort: document.getElementById("statMatShort"),
+        statInterest: document.getElementById("statInterest"),
+        statInflow: document.getElementById("statInflow"),
+        statNetProfit: document.getElementById("statNetProfit"),
+        statCapGain: document.getElementById("statCapGain"),
+        payoutCountBadge: document.getElementById("payoutCountBadge"),
+        cashflowBody: document.getElementById("cashflowBody"),
+        addCompareBtn: document.getElementById("addCompareBtn"),
+        compareCountBadge: document.getElementById("compareCountBadge"),
+        comparisonContainer: document.getElementById("comparisonContainer"),
+        copyWaReportBtn: document.getElementById("copyWaReportBtn"),
+        exportCsvBtn: document.getElementById("exportCsvBtn"),
+        clearCompareBtn: document.getElementById("clearCompareBtn"),
+        resetBtn: document.getElementById("resetBtn"),
+        toast: document.getElementById("toast")
+      };
+
+      function showToast(msg) {
+        el.toast.textContent = msg;
+        el.toast.classList.add("show");
+        clearTimeout(showToast._timer);
+        showToast._timer = setTimeout(() => el.toast.classList.remove("show"), 2300);
       }
 
-      function fmtINR(n) {
-        if (!isFinite(n)) return '--';
-        const sign = n < 0 ? '-' : '';
-        const abs = Math.abs(n);
-        return sign + '₹' + abs.toLocaleString('en-IN', {
-          minimumFractionDigits: 2,
-          maximumFractionDigits: 2
-        });
+      // Optional external master file support (if user adds ncd_master.json to GitHub repo later)
+      fetch("ncd_master.json")
+        .then((r) => (r.ok ? r.json() : null))
+        .then((remoteList) => {
+          if (Array.isArray(remoteList) && remoteList.length) {
+            const map = new Map();
+            remoteList.forEach((item) => {
+              if (item && item.isin) map.set(item.isin.toUpperCase(), item);
+            });
+            isinMaster.forEach((item) => {
+              if (item && item.isin) map.set(item.isin.toUpperCase(), item);
+            });
+            isinMaster = Array.from(map.values());
+            updateIsinCountBadge();
+          }
+        })
+        .catch(() => {});
+
+      function loadIsinMaster() {
+        try {
+          const raw = localStorage.getItem(STORAGE_ISIN_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (Array.isArray(parsed) && parsed.length) return parsed;
+          }
+        } catch (e) {}
+        return [...DEFAULT_ISIN_MASTER];
       }
 
-      function fmtNum(n) {
-        if (!isFinite(n)) return '--';
-        return n.toLocaleString('en-IN', {
-          minimumFractionDigits: 2,
-          maximumFractionDigits: 2
-        });
+      function saveIsinMaster() {
+        try {
+          localStorage.setItem(STORAGE_ISIN_KEY, JSON.stringify(isinMaster));
+        } catch (e) {}
+        updateIsinCountBadge();
       }
 
-      function parseDateUTC(str) {
-        if (!str || !/^\d{4}-\d{2}-\d{2}$/.test(str)) return null;
-        const [y, m, d] = str.split('-').map(Number);
-        const t = Date.UTC(y, m - 1, d);
-        const dt = new Date(t);
-        if (dt.getUTCFullYear() !== y || dt.getUTCMonth() !== m - 1 || dt.getUTCDate() !== d) return null;
-        return t;
+      function updateIsinCountBadge() {
+        el.isinDbCount.textContent = `${isinMaster.length} ISIN${isinMaster.length === 1 ? "" : "s"} saved`;
       }
 
-      function toISO(ms) {
-        const dt = new Date(ms);
+      function loadComparisonList() {
+        try {
+          const raw = localStorage.getItem(STORAGE_COMPARE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (Array.isArray(parsed)) return parsed;
+          }
+        } catch (e) {}
+        return [];
+      }
+
+      function saveComparisonList() {
+        try {
+          localStorage.setItem(STORAGE_COMPARE_KEY, JSON.stringify(comparisonList));
+        } catch (e) {}
+      }
+
+      // Date helpers (UTC to avoid DST/timezone shift)
+      function parseDateUTC(isoStr) {
+        if (!isoStr || !/^\d{4}-\d{2}-\d{2}$/.test(isoStr)) return null;
+        const [y, m, d] = isoStr.split("-").map(Number);
+        const dt = new Date(Date.UTC(y, m - 1, d));
+        return Number.isNaN(dt.getTime()) ? null : dt;
+      }
+
+      function toIsoDate(dt) {
         const y = dt.getUTCFullYear();
-        const m = String(dt.getUTCMonth() + 1).padStart(2, '0');
-        const d = String(dt.getUTCDate()).padStart(2, '0');
+        const m = String(dt.getUTCMonth() + 1).padStart(2, "0");
+        const d = String(dt.getUTCDate()).padStart(2, "0");
         return `${y}-${m}-${d}`;
       }
 
-      function fmtDisplayDate(ms) {
-        const dt = new Date(ms);
-        const months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-        const d = String(dt.getUTCDate()).padStart(2, '0');
-        return `${d} ${months[dt.getUTCMonth()]} ${String(dt.getUTCFullYear()).slice(-2)}`;
+      function formatShortDate(dt) {
+        const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+        const d = String(dt.getUTCDate()).padStart(2, "0");
+        const m = months[dt.getUTCMonth()];
+        const y = String(dt.getUTCFullYear()).slice(-2);
+        return `${d} ${m} ${y}`;
       }
 
-      function daysBetween(ms1, ms2) {
-        return Math.round((ms2 - ms1) / MS_DAY);
-      }
-
-      function addMonthsUTC(ms, deltaMonths, anchorDay) {
-        const dt = new Date(ms);
+      function formatFullDate(dt) {
+        const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+        const d = String(dt.getUTCDate()).padStart(2, "0");
+        const m = months[dt.getUTCMonth()];
         const y = dt.getUTCFullYear();
-        const m = dt.getUTCMonth() + deltaMonths;
-        const targetYear = y + Math.floor(m / 12);
-        const targetMonth = ((m % 12) + 12) % 12;
-        const daysInTarget = new Date(Date.UTC(targetYear, targetMonth + 1, 0)).getUTCDate();
-        const day = Math.min(anchorDay, daysInTarget);
-        return Date.UTC(targetYear, targetMonth, day);
+        return `${d} ${m} ${y}`;
       }
 
-      function isLeapYear(y) {
-        return (y % 4 === 0 && y % 100 !== 0) || (y % 400 === 0);
+      function diffDays(d1, d2) {
+        return Math.round((d2.getTime() - d1.getTime()) / 86400000);
       }
 
-      // SEBI Actual/Actual denominator: 366 if the coupon period includes Feb 29 of a leap year, else 365
-      function yearBasisForPeriod(startMs, endMs) {
-        const y1 = new Date(startMs).getUTCFullYear();
-        const y2 = new Date(endMs).getUTCFullYear();
-        for (let y = y1; y <= y2; y++) {
-          if (isLeapYear(y)) {
-            const feb29 = Date.UTC(y, 1, 29);
-            if (feb29 > startMs && feb29 <= endMs) {
-              return 366;
-            }
-          }
+      function addMonthsAnchored(anchorDate, monthsDelta) {
+        const y = anchorDate.getUTCFullYear();
+        const m = anchorDate.getUTCMonth() + monthsDelta;
+        const targetDay = anchorDate.getUTCDate();
+        const firstOfTarget = new Date(Date.UTC(y, m, 1));
+        const maxDay = new Date(Date.UTC(firstOfTarget.getUTCFullYear(), firstOfTarget.getUTCMonth() + 1, 0)).getUTCDate();
+        return new Date(Date.UTC(firstOfTarget.getUTCFullYear(), firstOfTarget.getUTCMonth(), Math.min(targetDay, maxDay)));
+      }
+
+      function formatINR(num, showSign = false) {
+        if (!Number.isFinite(num)) return "₹0.00";
+        const abs = Math.abs(num).toLocaleString("en-IN", {
+          minimumFractionDigits: 2,
+          maximumFractionDigits: 2
+        });
+        if (showSign) {
+          return (num >= 0 ? "+₹" : "-₹") + abs;
         }
-        return 365;
+        return (num < 0 ? "-₹" : "₹") + abs;
       }
 
-      // Bulletproof bracketed bisection XIRR (Actual/365)
+      function formatCompactNum(num) {
+        if (!Number.isFinite(num)) return "0.00";
+        return num.toLocaleString("en-IN", {
+          minimumFractionDigits: 2,
+          maximumFractionDigits: 2
+        });
+      }
+
+      // Actual/365 XIRR Solver (Newton-Raphson with Bisection fallback)
       function computeXIRR(cashflows) {
-        if (!cashflows || cashflows.length < 2) return NaN;
-        const t0 = cashflows[0].time;
-        let hasPos = false, hasNeg = false;
-        for (const cf of cashflows) {
-          if (cf.amount > 0) hasPos = true;
-          if (cf.amount < 0) hasNeg = true;
-        }
-        if (!hasPos || !hasNeg) return NaN;
+        // cashflows: [{ days: number, amount: number }] where days=0 is outflow (<0)
+        if (!cashflows || cashflows.length < 2) return 0;
+        const hasNeg = cashflows.some((c) => c.amount < 0);
+        const hasPos = cashflows.some((c) => c.amount > 0);
+        if (!hasNeg || !hasPos) return 0;
 
-        function npv(rate) {
+        // Fast exact closed-form when only 2 cash flows (buy + single maturity payout)
+        if (cashflows.length === 2 && cashflows[0].days === 0 && cashflows[1].days > 0) {
+          const outflow = -cashflows[0].amount;
+          const inflow = cashflows[1].amount;
+          if (outflow <= 0 || inflow <= 0) return -100;
+          return (Math.pow(inflow / outflow, 365 / cashflows[1].days) - 1) * 100;
+        }
+
+        const npv = (rate) => {
           let sum = 0;
-          const base = 1 + rate;
-          if (base <= 0) return NaN;
           for (let i = 0; i < cashflows.length; i++) {
-            const yrs = (cashflows[i].time - t0) / (MS_DAY * 365);
-            sum += cashflows[i].amount / Math.pow(base, yrs);
+            sum += cashflows[i].amount / Math.pow(1 + rate, cashflows[i].days / 365);
           }
           return sum;
-        }
+        };
 
-        // Scan grid from -0.95 to 10.0 (+1000%) to find a sign change
-        const grid = [
-          -0.95, -0.8, -0.6, -0.4, -0.25, -0.15, -0.08, -0.03,
-          0.0, 0.03, 0.06, 0.09, 0.12, 0.15, 0.2, 0.3, 0.5, 0.8,
-          1.2, 2.0, 4.0, 10.0
-        ];
-
-        let lo = null, hi = null, fLo = null;
-        for (let i = 0; i < grid.length - 1; i++) {
-          const a = grid[i], b = grid[i + 1];
-          const fa = npv(a), fb = npv(b);
-          if (!isFinite(fa) || !isFinite(fb)) continue;
-          if (Math.abs(fa) < 1e-9) return a;
-          if (Math.abs(fb) < 1e-9) return b;
-          if ((fa > 0 && fb < 0) || (fa < 0 && fb > 0)) {
-            lo = a; hi = b; fLo = fa;
-            break;
-          }
-        }
-        if (lo === null) return NaN;
-
-        for (let iter = 0; iter < 80; iter++) {
-          const mid = (lo + hi) / 2;
-          const fMid = npv(mid);
-          if (!isFinite(fMid)) return NaN;
-          if (Math.abs(fMid) < 1e-9 || (hi - lo) < 1e-9) return mid;
-          if ((fLo > 0 && fMid > 0) || (fLo < 0 && fMid < 0)) {
-            lo = mid;
-            fLo = fMid;
-          } else {
-            hi = mid;
-          }
-        }
-        return (lo + hi) / 2;
-      }
-
-      // --- State ---
-      let priceMode = 'dirty'; // 'dirty' | 'clean'
-      let dayBasis = 'actual'; // 'actual' | 'equal'
-      let userEditedNextPayout = false;
-
-      function setDefaults() {
-        const now = new Date();
-        const todayUTC = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
-        const matUTC = addMonthsUTC(todayUTC, 13, now.getDate());
-
-        $('ncdName').value = '';
-        $('price').value = '1000';
-        $('qty').value = '1';
-        $('faceValue').value = '1000';
-        $('couponRate').value = '11.00';
-        $('frequency').value = '12';
-        $('purchaseDate').value = toISO(todayUTC);
-        $('maturityDate').value = toISO(matUTC);
-        $('redemptionValue').value = '1000';
-        $('charges').value = '0';
-        $('taxSlab').value = '20';
-        $('cgMode').value = 'auto';
-
-        priceMode = 'dirty';
-        dayBasis = 'actual';
-        userEditedNextPayout = false;
-        syncToggles();
-        autoFillNextPayout();
-        calculate();
-      }
-
-      function syncToggles() {
-        $('modeDirty').classList.toggle('active', priceMode === 'dirty');
-        $('modeClean').classList.toggle('active', priceMode === 'clean');
-        $('basisActual').classList.toggle('active', dayBasis === 'actual');
-        $('basisEqual').classList.toggle('active', dayBasis === 'equal');
-      }
-
-      function autoFillNextPayout() {
-        const freq = parseInt($('frequency').value, 10);
-        const pMs = parseDateUTC($('purchaseDate').value);
-        const mMs = parseDateUTC($('maturityDate').value);
-        if (!freq || !pMs || !mMs || mMs <= pMs) return;
-
-        const stepMonths = 12 / freq;
-        const anchorDay = new Date(mMs).getUTCDate();
-        let cur = mMs;
-        let k = 0;
-        while (k < 600) {
-          const prev = addMonthsUTC(mMs, -(k + 1) * stepMonths, anchorDay);
-          if (prev <= pMs) break;
-          cur = prev;
-          k++;
-        }
-        $('nextPayoutDate').value = toISO(cur);
-      }
-
-      function showError(msg) {
-        const box = $('errorBox');
-        if (msg) {
-          box.textContent = msg;
-          box.style.display = 'block';
-        } else {
-          box.style.display = 'none';
-        }
-      }
-
-      function clearSummary() {
-        $('preTaxYtm').textContent = '--';
-        $('postTaxYtm').textContent = '--% p.a.';
-        $('daysToMaturity').textContent = '--';
-        $('totalInterest').textContent = '--';
-        $('totalInflow').textContent = '--';
-        $('netProfit').textContent = '--';
-        $('capGainLoss').textContent = '--';
-        $('scheduleBody').innerHTML = '';
-        $('scheduleFoot').innerHTML = '';
-        $('payoutCountLabel').textContent = '0 payouts';
-      }
-
-      function calculate() {
-        const price = parseFloat($('price').value);
-        const qty = parseFloat($('qty').value);
-        const fv = parseFloat($('faceValue').value);
-        const couponRate = parseFloat($('couponRate').value);
-        const freq = parseInt($('frequency').value, 10);
-        const redVal = parseFloat($('redemptionValue').value);
-        const charges = parseFloat($('charges').value) || 0;
-        const taxSlab = parseFloat($('taxSlab').value) || 0;
-        const cgMode = $('cgMode').value;
-
-        const pMs = parseDateUTC($('purchaseDate').value);
-        const mMs = parseDateUTC($('maturityDate').value);
-        const nextMsInput = parseDateUTC($('nextPayoutDate').value);
-
-        const isZero = freq === 0;
-        $('nextPayoutField').style.display = isZero ? 'none' : 'block';
-        $('dayCountField').style.display = isZero ? 'none' : 'block';
-
-        if (!isFinite(price) || price <= 0 || !isFinite(qty) || qty <= 0 || !isFinite(fv) || fv <= 0 || !isFinite(redVal) || redVal <= 0 || !isFinite(couponRate) || couponRate < 0) {
-          showError('Please enter valid positive numbers for price, quantity, face value, and redemption value.');
-          clearSummary();
-          return;
-        }
-        if (!pMs || !mMs || mMs <= pMs) {
-          showError('Maturity Date must be strictly after Purchase Date.');
-          clearSummary();
-          return;
-        }
-        showError('');
-
-        const totalDays = daysBetween(pMs, mMs);
-        const totalFV = fv * qty;
-        const totalRedemption = round2(redVal * qty);
-
-        // Price status badge vs Face Value
-        const badge = $('priceStatusBadge');
-        if (Math.abs(price - fv) < 0.01) {
-          badge.textContent = 'At Par';
-        } else if (price < fv) {
-          badge.textContent = `Discount (${((fv - price) / fv * 100).toFixed(1)}%)`;
-        } else {
-          badge.textContent = `Premium (+${((price - fv) / fv * 100).toFixed(1)}%)`;
-        }
-
-        // Build coupon dates
-        let couponDates = [];
-        let prevCouponBeforePurchase = pMs;
-
-        if (!isZero) {
-          const stepMonths = 12 / freq;
-          let firstDate = nextMsInput;
-          if (!firstDate || firstDate <= pMs || firstDate > mMs) {
-            autoFillNextPayout();
-            firstDate = parseDateUTC($('nextPayoutDate').value) || mMs;
-          }
-          const anchorDay = new Date(firstDate).getUTCDate();
-          prevCouponBeforePurchase = addMonthsUTC(firstDate, -stepMonths, anchorDay);
-
-          let k = 0;
-          let dt = firstDate;
-          while (dt < mMs && k < 600) {
-            couponDates.push(dt);
-            k++;
-            dt = addMonthsUTC(firstDate, k * stepMonths, anchorDay);
-          }
-          // Ensure maturity date is the final payout date
-          if (couponDates.length === 0 || couponDates[couponDates.length - 1] !== mMs) {
-            couponDates.push(mMs);
-          }
-        }
-
-        // Clean Price accrued interest calculation
-        let accruedTotal = 0;
-        if (priceMode === 'clean' && !isZero && couponRate > 0) {
-          const accruedDays = Math.max(0, daysBetween(prevCouponBeforePurchase, pMs));
-          const firstNext = couponDates[0] || mMs;
-          const basis = yearBasisForPeriod(prevCouponBeforePurchase, firstNext);
-          accruedTotal = round2(totalFV * (couponRate / 100) * (accruedDays / basis));
-          $('accruedInfo').style.display = 'block';
-          $('accruedInfo').textContent = `Includes ${fmtINR(accruedTotal)} accrued interest (${accruedDays}d since ${fmtDisplayDate(prevCouponBeforePurchase)})`;
-          $('outflowLabel').textContent = 'Total Outflow (Clean + Accrued + Charges)';
-        } else {
-          $('accruedInfo').style.display = 'none';
-          $('outflowLabel').textContent = charges > 0 ? 'Total Outflow (Price + Charges)' : 'Total Investment Outflow';
-        }
-
-        const totalOutflow = round2(price * qty + accruedTotal + charges);
-        $('totalOutflow').textContent = fmtINR(totalOutflow);
-
-        // Build cash flow schedule with strict 2-decimal per-payout rounding
-        const preTaxCF = [{ time: pMs, amount: -totalOutflow }];
-        const postTaxCF = [{ time: pMs, amount: -totalOutflow }];
-
-        const rows = [];
-        let sumInterest = 0;
-        let sumPrincipal = 0;
-        let sumPostTaxInflow = 0;
-
-        if (isZero) {
-          // Cumulative / Zero-Coupon NCD: single inflow at maturity
-          const interestAmt = 0;
-          const principalAmt = totalRedemption;
-          sumPrincipal = principalAmt;
-
-          preTaxCF.push({ time: mMs, amount: principalAmt });
-          rows.push({
-            date: mMs,
-            days: totalDays,
-            interest: 0,
-            principal: principalAmt,
-            net: principalAmt
-          });
-        } else {
-          let prevDt = prevCouponBeforePurchase;
-          for (let i = 0; i < couponDates.length; i++) {
-            const cDt = couponDates[i];
-            const isMaturity = (i === couponDates.length - 1);
-            const periodDays = Math.max(0, daysBetween(prevDt, cDt));
-
-            let interestAmt = 0;
-            if (couponRate > 0) {
-              if (dayBasis === 'actual') {
-                const denom = yearBasisForPeriod(prevDt, cDt);
-                interestAmt = round2(totalFV * (couponRate / 100) * (periodDays / denom));
-              } else {
-                // Equal Periods (30/360)
-                if (isMaturity && i > 0) {
-                  // Check if stub period differs materially from a full period
-                  const expectedDays = Math.round(365 / freq);
-                  if (Math.abs(periodDays - expectedDays) > 5) {
-                    interestAmt = round2(totalFV * (couponRate / 100) * (periodDays / 365));
-                  } else {
-                    interestAmt = round2((totalFV * (couponRate / 100)) / freq);
-                  }
-                } else {
-                  interestAmt = round2((totalFV * (couponRate / 100)) / freq);
-                }
-              }
+        const dNpv = (rate) => {
+          let sum = 0;
+          for (let i = 0; i < cashflows.length; i++) {
+            const t = cashflows[i].days / 365;
+            if (t !== 0) {
+              sum -= (t * cashflows[i].amount) / Math.pow(1 + rate, t + 1);
             }
+          }
+          return sum;
+        };
 
-            const principalAmt = isMaturity ? totalRedemption : 0;
-            const netAmt = round2(interestAmt + principalAmt);
+        let guess = 0.12;
+        for (let iter = 0; iter < 60; iter++) {
+          const f = npv(guess);
+          if (Math.abs(f) < 1e-7) return guess * 100;
+          const df = dNpv(guess);
+          if (Math.abs(df) < 1e-12) break;
+          const next = guess - f / df;
+          if (next <= -0.999 || next > 100 || !Number.isFinite(next)) break;
+          if (Math.abs(next - guess) < 1e-7) return next * 100;
+          guess = next;
+        }
 
-            sumInterest = round2(sumInterest + interestAmt);
-            sumPrincipal = round2(sumPrincipal + principalAmt);
+        // Bisection fallback
+        let low = -0.99;
+        let high = 50.0;
+        let fLow = npv(low);
+        let fHigh = npv(high);
+        if (fLow * fHigh > 0) return guess * 100;
 
-            preTaxCF.push({ time: cDt, amount: netAmt });
+        for (let iter = 0; iter < 100; iter++) {
+          const mid = (low + high) / 2;
+          const fMid = npv(mid);
+          if (Math.abs(fMid) < 1e-7 || (high - low) / 2 < 1e-7) return mid * 100;
+          if (fLow * fMid <= 0) {
+            high = mid;
+            fHigh = fMid;
+          } else {
+            low = mid;
+            fLow = fMid;
+          }
+        }
+        return ((low + high) / 2) * 100;
+      }
 
-            const interestAfterTax = round2(interestAmt * (1 - taxSlab / 100));
-            const postFlow = round2(interestAfterTax + principalAmt);
-            postTaxCF.push({ time: cDt, amount: postFlow });
-            sumPostTaxInflow = round2(sumPostTaxInflow + postFlow);
+      // Core Yield Engine (parameterized so we can also run price sensitivity)
+      function evaluateScenario(overridePrice = null) {
+        const rawPrice = overridePrice !== null ? overridePrice : parseFloat(el.priceInput.value);
+        const price = Number.isFinite(rawPrice) && rawPrice >= 0 ? rawPrice : 0;
+        const qty = Math.max(1, parseInt(el.qtyInput.value, 10) || 1);
+        const fv = Math.max(0, parseFloat(el.faceValueInput.value) || 0);
+        const couponRate = Math.max(0, parseFloat(el.couponInput.value) || 0);
+        const freq = el.freqSelect.value;
+        const buyDate = parseDateUTC(el.purchaseDateInput.value);
+        const matDate = parseDateUTC(el.maturityDateInput.value);
+        const redemptionPerUnit = Math.max(0, parseFloat(el.redemptionInput.value) || 0);
+        const brokerage = Math.max(0, parseFloat(el.brokerageInput.value) || 0);
+        const slabRate = Math.max(0, parseFloat(el.slabSelect.value) || 0);
+        const cgMode = el.cgModeSelect.value;
 
-            rows.push({
-              date: cDt,
-              days: periodDays,
-              interest: interestAmt,
-              principal: principalAmt,
-              net: netAmt
-            });
-            prevDt = cDt;
+        if (!buyDate || !matDate || diffDays(buyDate, matDate) <= 0 || price <= 0) {
+          return null;
+        }
+
+        const totalDays = diffDays(buyDate, matDate);
+        const stepMonthsMap = {
+          annual: 12,
+          semiannual: 6,
+          quarterly: 3,
+          monthly: 1
+        };
+
+        let accruedPerUnit = 0;
+        let couponSchedule = []; // { date, prevDate, daysFromBuy, grossInterest }
+
+        if (freq !== "cumulative" && couponRate > 0) {
+          const step = stepMonthsMap[freq] || 12;
+          // Walk backward from maturity date to build coupon schedule
+          const dates = [];
+          let k = 0;
+          while (true) {
+            const d = addMonthsAnchored(matDate, -k * step);
+            dates.unshift(d);
+            if (diffDays(buyDate, d) <= 0) break;
+            k++;
+            if (k > 600) break; // safety guard (50 yrs monthly)
+          }
+
+          // Accrued interest if Clean Price mode is selected
+          if (priceMode === "clean" && dates.length >= 2) {
+            const prevCouponDate = dates[0];
+            const accruedDays = Math.max(0, diffDays(prevCouponDate, buyDate));
+            accruedPerUnit = fv * (couponRate / 100) * (accruedDays / 365);
+          }
+
+          for (let i = 1; i < dates.length; i++) {
+            const prevDt = dates[i - 1];
+            const currDt = dates[i];
+            const dFromBuy = diffDays(buyDate, currDt);
+            if (dFromBuy > 0) {
+              const periodDays = Math.max(1, diffDays(prevDt, currDt));
+              const grossInt = fv * qty * (couponRate / 100) * (periodDays / 365);
+              couponSchedule.push({
+                date: currDt,
+                daysFromBuy: dFromBuy,
+                grossInterest: grossInt
+              });
+            }
           }
         }
 
-        // Capital Gains Tax at maturity
-        // For Dirty Price: cost basis is totalOutflow; for Clean Price: cost basis is clean price * qty + charges
-        const costForCG = priceMode === 'clean' ? round2(price * qty + charges) : totalOutflow;
-        const capGain = round2(totalRedemption - costForCG);
-        const isLongTerm = totalDays > 365;
+        const effectiveDirtyPerUnit = priceMode === "clean" ? price + accruedPerUnit : price;
+        const totalOutflow = effectiveDirtyPerUnit * qty + brokerage;
 
+        // Capital Gains Tax Rate
         let cgTaxRate = 0;
-        if (cgMode === 'auto') {
-          cgTaxRate = isLongTerm ? 12.5 : taxSlab;
-          $('cgTaxBadge').textContent = isLongTerm ? 'LTCG 12.5%' : `STCG ${taxSlab}%`;
-        } else if (cgMode === 'slab') {
-          cgTaxRate = taxSlab;
-          $('cgTaxBadge').textContent = `CG ${taxSlab}%`;
+        let cgLabel = "Exempt 0%";
+        if (cgMode === "auto") {
+          if (totalDays > 365) {
+            cgTaxRate = 12.5;
+            cgLabel = "LTCG 12.5%";
+          } else {
+            cgTaxRate = 20;
+            cgLabel = "STCG 20%";
+          }
+        } else if (cgMode === "stcg20") {
+          cgTaxRate = 20;
+          cgLabel = "STCG 20%";
+        } else if (cgMode === "slab") {
+          cgTaxRate = slabRate;
+          cgLabel = `Slab ${slabRate}%`;
+        } else if (cgMode === "ltcg125") {
+          cgTaxRate = 12.5;
+          cgLabel = "LTCG 12.5%";
         } else {
           cgTaxRate = 0;
-          $('cgTaxBadge').textContent = 'CG Ignored';
+          cgLabel = "Exempt 0%";
         }
 
-        const cgTaxAmount = capGain > 0 ? round2(capGain * (cgTaxRate / 100)) : 0;
-        if (isZero) {
-          postTaxCF.push({ time: mMs, amount: round2(totalRedemption - cgTaxAmount) });
-        } else if (cgTaxAmount > 0) {
-          postTaxCF[postTaxCF.length - 1].amount = round2(postTaxCF[postTaxCF.length - 1].amount - cgTaxAmount);
+        // Build Pre-Tax & Post-Tax Cash Flow Rows
+        const rows = [];
+        rows.push({
+          date: buyDate,
+          days: 0,
+          interest: 0,
+          principal: 0,
+          netPre: -totalOutflow,
+          netPost: -totalOutflow,
+          isBuy: true
+        });
+
+        let totalGrossInterest = 0;
+        let totalPostTaxInterest = 0;
+        let accruedCreditRemaining = accruedPerUnit * qty;
+
+        const principalTotal = redemptionPerUnit * qty;
+        // Capital gain compares redemption value against clean purchase cost + brokerage
+        const cleanCostBasis = price * qty + brokerage;
+        const capGain = principalTotal - cleanCostBasis;
+        const capGainTax = capGain > 0 ? capGain * (cgTaxRate / 100) : 0;
+
+        if (couponSchedule.length === 0) {
+          // Single maturity payout (Zero-coupon / Cumulative)
+          const postPrincipal = principalTotal - capGainTax;
+          rows.push({
+            date: matDate,
+            days: totalDays,
+            interest: 0,
+            principal: principalTotal,
+            netPre: principalTotal,
+            netPost: postPrincipal,
+            isBuy: false
+          });
+        } else {
+          couponSchedule.forEach((cp, idx) => {
+            const isLast = idx === couponSchedule.length - 1;
+            totalGrossInterest += cp.grossInterest;
+
+            // If buyer paid accrued interest under Clean Price, offset taxable portion of first coupon
+            const offset = Math.min(cp.grossInterest, accruedCreditRemaining);
+            accruedCreditRemaining -= offset;
+            const taxableInt = Math.max(0, cp.grossInterest - offset);
+            const intTax = taxableInt * (slabRate / 100);
+            const netIntPost = cp.grossInterest - intTax;
+            totalPostTaxInterest += netIntPost;
+
+            const prinPre = isLast ? principalTotal : 0;
+            const prinPost = isLast ? principalTotal - capGainTax : 0;
+
+            rows.push({
+              date: cp.date,
+              days: cp.daysFromBuy,
+              interest: cp.grossInterest,
+              principal: prinPre,
+              netPre: cp.grossInterest + prinPre,
+              netPost: netIntPost + prinPost,
+              isBuy: false
+            });
+          });
         }
 
-        const totalInflow = round2(sumInterest + sumPrincipal);
-        const netProfit = round2(totalInflow - totalOutflow);
+        const totalInflowPre = totalGrossInterest + principalTotal;
+        const totalInflowPost = rows.slice(1).reduce((acc, r) => acc + r.netPost, 0);
 
-        const preYtm = computeXIRR(preTaxCF);
-        const postYtm = computeXIRR(postTaxCF);
+        const netProfitPre = totalInflowPre - totalOutflow;
+        const netProfitPost = totalInflowPost - totalOutflow;
 
-        // Update Hero Summary
-        $('preTaxYtm').textContent = isFinite(preYtm) ? (preYtm * 100).toFixed(2) : '--';
-        $('postTaxYtm').textContent = isFinite(postYtm) ? `${(postYtm * 100).toFixed(2)}% p.a.` : '--% p.a.';
-        $('daysToMaturity').textContent = `${totalDays} days (${(totalDays / 365).toFixed(2)} yrs)`;
-        $('totalInterest').textContent = fmtINR(sumInterest);
-        $('totalInflow').textContent = fmtINR(totalInflow);
+        // Simple Annualized Returns (Actual/365)
+        const simplePre = (netProfitPre / totalOutflow) * (365 / totalDays) * 100;
+        const simplePost = (netProfitPost / totalOutflow) * (365 / totalDays) * 100;
 
-        const npEl = $('netProfit');
-        npEl.textContent = (netProfit >= 0 ? '+' : '') + fmtINR(netProfit);
-        npEl.className = 'metric-val ' + (netProfit >= 0 ? 'highlight' : 'loss');
+        // XIRR (Actual/365)
+        const xirrPre = computeXIRR(rows.map((r) => ({ days: r.days, amount: r.netPre })));
+        const xirrPost = computeXIRR(rows.map((r) => ({ days: r.days, amount: r.netPost })));
 
-        const cgEl = $('capGainLoss');
-        cgEl.textContent = (capGain >= 0 ? '+' : '') + fmtINR(capGain);
-        cgEl.className = 'metric-val ' + (capGain >= 0 ? 'highlight' : 'loss');
+        // Premium / Discount vs Face Value
+        const parDiffPct = fv > 0 ? ((price - fv) / fv) * 100 : 0;
 
-        $('ytmSubtitle').textContent = isZero
-          ? 'Zero-coupon / cumulative Actual/365 XIRR'
-          : `${dayBasis === 'actual' ? 'Actual/Actual (SEBI)' : 'Equal Periods (30/360)'} • ${rows.length} payout${rows.length === 1 ? '' : 's'}`;
+        return {
+          price,
+          qty,
+          fv,
+          couponRate,
+          freq,
+          buyDate,
+          matDate,
+          totalDays,
+          accruedPerUnit,
+          totalOutflow,
+          totalGrossInterest,
+          totalInflowPre,
+          totalInflowPost,
+          netProfitPre,
+          netProfitPost,
+          capGain,
+          cgLabel,
+          parDiffPct,
+          simplePre,
+          simplePost,
+          xirrPre,
+          xirrPost,
+          rows
+        };
+      }
 
-        // Render Schedule Table
-        $('payoutCountLabel').textContent = `${rows.length} payout${rows.length === 1 ? '' : 's'}`;
-        let tbodyHtml = `<tr class="outflow-row">
-          <td>${fmtDisplayDate(pMs)} (Buy)</td>
-          <td>-</td>
-          <td>0.00</td>
-          <td>0.00</td>
-          <td>-${fmtNum(totalOutflow)}</td>
-        </tr>`;
+      function renderAll() {
+        updateSymbolBadges();
+        const res = evaluateScenario(null);
+        lastCalcResult = res;
 
-        for (const r of rows) {
-          tbodyHtml += `<tr>
-            <td>${fmtDisplayDate(r.date)}</td>
-            <td>${r.days}d</td>
-            <td>${fmtNum(r.interest)}</td>
-            <td>${fmtNum(r.principal)}</td>
-            <td>${fmtNum(r.net)}</td>
+        if (!res) {
+          el.heroSimplePre.innerHTML = `0.00 <span>% p.a.</span>`;
+          el.heroXirrPre.textContent = `Pre-Tax YTM (XIRR): 0.00% p.a.`;
+          el.statSimplePost.textContent = `0.00% p.a.`;
+          el.statXirrPost.textContent = `XIRR: 0.00% p.a.`;
+          el.statDays.textContent = `0 days (0.00 yrs)`;
+          el.outflowDisplay.textContent = `₹0.00`;
+          el.cashflowBody.innerHTML = `<tr><td colspan="5" style="text-align:center;color:#64748b;">Enter valid price and future maturity date</td></tr>`;
+          return;
+        }
+
+        // Top Par/Premium/Discount Badge
+        if (Math.abs(res.parDiffPct) < 0.05) {
+          el.parBadge.textContent = `At Par (0.0%)`;
+        } else if (res.parDiffPct > 0) {
+          el.parBadge.textContent = `Premium (+${res.parDiffPct.toFixed(1)}%)`;
+        } else {
+          el.parBadge.textContent = `Discount (${res.parDiffPct.toFixed(1)}%)`;
+        }
+
+        // Hero Simple Annualized + XIRR Subtitle
+        el.heroSimplePre.innerHTML = `${res.simplePre.toFixed(2)} <span>% p.a.</span>`;
+        el.heroXirrPre.textContent = `Pre-Tax YTM (XIRR): ${res.xirrPre.toFixed(2)}% p.a.`;
+
+        const freqLabels = {
+          cumulative: "Zero-coupon / cumulative",
+          annual: "Annual coupon",
+          semiannual: "Semi-annual coupon",
+          quarterly: "Quarterly coupon",
+          monthly: "Monthly coupon"
+        };
+        el.heroModeDesc.textContent = `${freqLabels[res.freq]} • Actual/365`;
+
+        // Stat Grid
+        el.statSimplePost.textContent = `${res.simplePost.toFixed(2)}% p.a.`;
+        el.statXirrPost.textContent = `XIRR: ${res.xirrPost.toFixed(2)}% p.a.`;
+
+        const yrs = (res.totalDays / 365).toFixed(2);
+        el.statDays.textContent = `${res.totalDays} days (${yrs} yrs)`;
+        el.statMatShort.textContent = `Mat: ${formatFullDate(res.matDate)}`;
+
+        el.statInterest.textContent = formatINR(res.totalGrossInterest);
+        el.statInflow.textContent = formatINR(res.totalInflowPre);
+
+        el.statNetProfit.textContent = formatINR(res.netProfitPre, true);
+        el.statNetProfit.className = `stat-val ${res.netProfitPre >= 0 ? "mint" : "neg"}`;
+
+        el.statCapGain.textContent = formatINR(res.capGain, true);
+        el.statCapGain.className = `stat-val ${res.capGain >= 0 ? "mint" : "neg"}`;
+
+        // Accrued note & Total Outflow
+        if (priceMode === "clean" && res.accruedPerUnit > 0) {
+          el.accruedNote.style.display = "block";
+          el.accruedNote.textContent = `+ Accrued Interest: ₹${res.accruedPerUnit.toFixed(2)}/NCD (Dirty Price: ₹${(res.price + res.accruedPerUnit).toFixed(2)})`;
+        } else {
+          el.accruedNote.style.display = "none";
+        }
+        el.outflowDisplay.textContent = formatINR(res.totalOutflow);
+
+        // Cap Gains Badge
+        el.capGainBadge.textContent = res.cgLabel;
+
+        // Quick Price Sensitivity Bar (-5, Now, +5)
+        const lowP = Math.max(1, res.price - 5);
+        const highP = res.price + 5;
+        const lowRes = evaluateScenario(lowP);
+        const highRes = evaluateScenario(highP);
+
+        el.sensLow.dataset.price = lowP;
+        el.sensLow.querySelector(".sens-price").textContent = `₹${lowP.toLocaleString("en-IN")} (-5)`;
+        el.sensLow.querySelector(".sens-rate").textContent = lowRes ? `${lowRes.simplePre.toFixed(2)}%` : "—";
+
+        el.sensMid.dataset.price = res.price;
+        el.sensMid.querySelector(".sens-price").textContent = `₹${res.price.toLocaleString("en-IN")} (Now)`;
+        el.sensMid.querySelector(".sens-rate").textContent = `${res.simplePre.toFixed(2)}%`;
+
+        el.sensHigh.dataset.price = highP;
+        el.sensHigh.querySelector(".sens-price").textContent = `₹${highP.toLocaleString("en-IN")} (+5)`;
+        el.sensHigh.querySelector(".sens-rate").textContent = highRes ? `${highRes.simplePre.toFixed(2)}%` : "—";
+
+        // Cash Flow Table
+        const payouts = res.rows.length - 1;
+        el.payoutCountBadge.textContent = `${payouts} payout${payouts === 1 ? "" : "s"}`;
+
+        let html = "";
+        res.rows.forEach((r) => {
+          if (r.isBuy) {
+            html += `
+              <tr class="buy-row">
+                <td>${formatShortDate(r.date)} (Buy)</td>
+                <td>-</td>
+                <td>0.00</td>
+                <td>0.00</td>
+                <td>${formatCompactNum(r.netPre)}</td>
+              </tr>`;
+          } else {
+            html += `
+              <tr>
+                <td>${formatShortDate(r.date)}</td>
+                <td>${r.days}d</td>
+                <td>${formatCompactNum(r.interest)}</td>
+                <td>${formatCompactNum(r.principal)}</td>
+                <td class="pos-val">${formatCompactNum(r.netPre)}</td>
+              </tr>`;
+          }
+        });
+
+        html += `
+          <tr class="total-row">
+            <td>Total Inflow</td>
+            <td>${res.totalDays}d</td>
+            <td>${formatCompactNum(res.totalGrossInterest)}</td>
+            <td>${formatCompactNum(res.rows.slice(1).reduce((a, b) => a + b.principal, 0))}</td>
+            <td class="pos-val">${formatCompactNum(res.totalInflowPre)}</td>
           </tr>`;
+
+        el.cashflowBody.innerHTML = html;
+      }
+
+      // Separate NSE & BSE Badges
+      function updateSymbolBadges() {
+        const nse = el.nseSymbolInput.value.trim().toUpperCase();
+        const bse = el.bseSymbolInput.value.trim().toUpperCase();
+
+        if (nse) {
+          el.nseBadge.textContent = `NSE: ${nse} 📋`;
+          el.nseBadge.className = "sym-pill nse";
+          el.nseBadge.dataset.copy = nse;
+        } else {
+          el.nseBadge.textContent = "NSE: —";
+          el.nseBadge.className = "sym-pill empty";
+          el.nseBadge.dataset.copy = "";
         }
-        $('scheduleBody').innerHTML = tbodyHtml;
 
-        $('scheduleFoot').innerHTML = `<tr>
-          <td>Total Inflow</td>
-          <td>${totalDays}d</td>
-          <td>${fmtNum(sumInterest)}</td>
-          <td>${fmtNum(sumPrincipal)}</td>
-          <td>${fmtNum(totalInflow)}</td>
-        </tr>`;
+        if (bse) {
+          el.bseBadge.textContent = `BSE: ${bse} 📋`;
+          el.bseBadge.className = "sym-pill bse";
+          el.bseBadge.dataset.copy = bse;
+        } else {
+          el.bseBadge.textContent = "BSE: —";
+          el.bseBadge.className = "sym-pill empty";
+          el.bseBadge.dataset.copy = "";
+        }
       }
 
-      // --- Event Wiring ---
-      const liveInputs = [
-        'price', 'qty', 'faceValue', 'couponRate', 'redemptionValue',
-        'charges', 'taxSlab', 'cgMode'
-      ];
-      liveInputs.forEach((id) => {
-        $(id).addEventListener('input', calculate);
-        $(id).addEventListener('change', calculate);
-      });
-
-      ['purchaseDate', 'maturityDate', 'frequency'].forEach((id) => {
-        $(id).addEventListener('change', () => {
-          userEditedNextPayout = false;
-          autoFillNextPayout();
-          calculate();
+      [el.nseBadge, el.bseBadge].forEach((badge) => {
+        badge.addEventListener("click", () => {
+          const txt = badge.dataset.copy;
+          if (!txt) return;
+          navigator.clipboard?.writeText(txt);
+          showToast(`Copied symbol: ${txt}`);
         });
       });
 
-      $('nextPayoutDate').addEventListener('change', () => {
-        userEditedNextPayout = true;
-        calculate();
-      });
+      // ISIN Search & Auto-Fill
+      function renderIsinSuggestions(query) {
+        const q = query.trim().toUpperCase();
+        if (!q) {
+          el.isinSuggestions.classList.remove("open");
+          return;
+        }
+        const matches = isinMaster.filter(
+          (item) =>
+            (item.isin && item.isin.toUpperCase().includes(q)) ||
+            (item.name && item.name.toUpperCase().includes(q)) ||
+            (item.nse && item.nse.toUpperCase().includes(q)) ||
+            (item.bse && item.bse.toUpperCase().includes(q))
+        );
 
-      $('modeDirty').addEventListener('click', () => {
-        priceMode = 'dirty';
-        syncToggles();
-        calculate();
-      });
-      $('modeClean').addEventListener('click', () => {
-        priceMode = 'clean';
-        syncToggles();
-        calculate();
-      });
-      $('basisActual').addEventListener('click', () => {
-        dayBasis = 'actual';
-        syncToggles();
-        calculate();
-      });
-      $('basisEqual').addEventListener('click', () => {
-        dayBasis = 'equal';
-        syncToggles();
-        calculate();
-      });
+        if (!matches.length) {
+          el.isinSuggestions.classList.remove("open");
+          return;
+        }
 
-      $('resetBtn').addEventListener('click', setDefaults);
+        el.isinSuggestions.innerHTML = matches
+          .slice(0, 12)
+          .map(
+            (m) => `
+            <div class="isin-item" data-isin="${m.isin}">
+              <div class="isin-item-top">
+                <span>${m.isin}</span>
+                <span>${m.coupon}% • Mat ${m.maturityDate}</span>
+              </div>
+              <div class="isin-item-sub">
+                ${m.name || "Listed NCD"} ${m.nse ? `• NSE: ${m.nse}` : ""} ${m.bse ? `• BSE: ${m.bse}` : ""}
+              </div>
+            </div>`
+          )
+          .join("");
 
-      // --- PWA Service Worker & Install Prompt ---
-      if ('serviceWorker' in navigator) {
-        window.addEventListener('load', () => {
-          navigator.serviceWorker.register('./sw.js').catch(() => {});
-        });
+        el.isinSuggestions.classList.add("open");
+
+        // Exact ISIN auto-fill if user typed/pasted full 12-char ISIN
+        if (q.length === 12) {
+          const exact = matches.find((m) => m.isin.toUpperCase() === q);
+          if (exact) {
+            applyIsinRecord(exact);
+            el.isinSuggestions.classList.remove("open");
+          }
+        }
       }
 
-      let deferredPrompt = null;
-      const installBtn = $('installBtn');
-      window.addEventListener('beforeinstallprompt', (e) => {
-        e.preventDefault();
-        deferredPrompt = e;
-        installBtn.style.display = 'inline-block';
-      });
-      installBtn.addEventListener('click', async () => {
-        if (!deferredPrompt) return;
-        deferredPrompt.prompt();
-        await deferredPrompt.userChoice;
-        deferredPrompt = null;
-        installBtn.style.display = 'none';
+      function applyIsinRecord(rec) {
+        el.ncdSearch.value = rec.name ? `${rec.name} (${rec.isin})` : rec.isin;
+        if (rec.faceValue) el.faceValueInput.value = rec.faceValue;
+        if (rec.coupon !== undefined) el.couponInput.value = rec.coupon;
+        if (rec.freq) el.freqSelect.value = rec.freq;
+        if (rec.maturityDate) el.maturityDateInput.value = rec.maturityDate;
+        if (rec.redemption) el.redemptionInput.value = rec.redemption;
+        el.nseSymbolInput.value = rec.nse || "";
+        el.bseSymbolInput.value = rec.bse || "";
+        // Set purchase date to today if currently blank
+        if (!el.purchaseDateInput.value) {
+          el.purchaseDateInput.value = toIsoDate(new Date());
+        }
+        renderAll();
+        el.priceInput.focus();
+        el.priceInput.select();
+        showToast(`Auto-filled ${rec.isin} — enter Purchase Price`);
+      }
+
+      el.ncdSearch.addEventListener("input", () => renderIsinSuggestions(el.ncdSearch.value));
+      el.ncdSearch.addEventListener("focus", () => {
+        if (el.ncdSearch.value.trim()) renderIsinSuggestions(el.ncdSearch.value);
       });
 
-      // Initialize immediately
-      setDefaults();
+      el.isinSuggestions.addEventListener("click", (e) => {
+        const itemEl = e.target.closest(".isin-item");
+        if (!itemEl) return;
+        const found = isinMaster.find((m) => m.isin === itemEl.dataset.isin);
+        if (found) {
+          applyIsinRecord(found);
+          el.isinSuggestions.classList.remove("open");
+        }
+      });
+
+      document.addEventListener("click", (e) => {
+        if (!e.target.closest("#ncdSearch") && !e.target.closest("#isinSuggestions")) {
+          el.isinSuggestions.classList.remove("open");
+        }
+      });
+
+      // Save / Update current ISIN to local master database
+      el.saveIsinBtn.addEventListener("click", () => {
+        const rawText = el.ncdSearch.value.trim();
+        const isinMatch = rawText.toUpperCase().match(/\bIN[A-Z0-9]{10}\b/);
+        const isin = isinMatch ? isinMatch[0] : rawText.toUpperCase().replace(/[^A-Z0-9]/g, "");
+
+        if (!isin || isin.length < 6) {
+          showToast("Enter a valid ISIN in NCD Name / ISIN box first");
+          el.ncdSearch.focus();
+          return;
+        }
+
+        const cleanName = rawText.replace(isin, "").replace(/[()]/g, "").trim() || isin;
+        const record = {
+          isin,
+          name: cleanName,
+          nse: el.nseSymbolInput.value.trim().toUpperCase(),
+          bse: el.bseSymbolInput.value.trim().toUpperCase(),
+          faceValue: parseFloat(el.faceValueInput.value) || 1000,
+          coupon: parseFloat(el.couponInput.value) || 0,
+          freq: el.freqSelect.value,
+          maturityDate: el.maturityDateInput.value,
+          redemption: parseFloat(el.redemptionInput.value) || 1000
+        };
+
+        const idx = isinMaster.findIndex((m) => m.isin.toUpperCase() === isin);
+        if (idx >= 0) {
+          isinMaster[idx] = record;
+        } else {
+          isinMaster.unshift(record);
+        }
+        saveIsinMaster();
+        showToast(`Saved ${isin} to phone memory`);
+      });
+
+      // Price Mode Toggle
+      [el.modeDirtyBtn, el.modeCleanBtn].forEach((btn) => {
+        btn.addEventListener("click", () => {
+          priceMode = btn.dataset.mode;
+          el.modeDirtyBtn.classList.toggle("active", priceMode === "dirty");
+          el.modeCleanBtn.classList.toggle("active", priceMode === "clean");
+          renderAll();
+        });
+      });
+
+      // Quick Price Steppers (-5, -1, +1, +5)
+      document.querySelectorAll(".step-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const delta = parseFloat(btn.dataset.step) || 0;
+          const curr = parseFloat(el.priceInput.value) || 0;
+          el.priceInput.value = Math.max(1, +(curr + delta).toFixed(2));
+          renderAll();
+        });
+      });
+
+      // Sensitivity bar click to apply price
+      [el.sensLow, el.sensMid, el.sensHigh].forEach((cell) => {
+        cell.addEventListener("click", () => {
+          const p = parseFloat(cell.dataset.price);
+          if (Number.isFinite(p) && p > 0) {
+            el.priceInput.value = p;
+            renderAll();
+          }
+        });
+      });
+
+      // Daily Comparison Report
+      function renderComparisonReport() {
+        el.compareCountBadge.textContent = `${comparisonList.length} shortlisted`;
+        if (!comparisonList.length) {
+          el.comparisonContainer.innerHTML = `
+            <div class="empty-report">
+              No NCDs added yet. Enter an NCD above and tap <strong>“+ Add to Today's Comparison Report”</strong> during market hours to rank opportunities by Simple &amp; XIRR yields.
+            </div>`;
+          return;
+        }
+
+        // Sort highest Post-Tax Simple Return first
+        const sorted = [...comparisonList].sort((a, b) => b.simplePost - a.simplePost);
+
+        const rowsHtml = sorted
+          .map(
+            (item, idx) => `
+            <tr class="comp-row" data-id="${item.id}" title="Tap to load into calculator">
+              <td>
+                <div style="font-weight:800;color:#0f172a;">${idx + 1}. ${escapeHtml(item.title)}</div>
+                <div style="font-size:0.68rem;color:#64748b;">
+                  ${item.nse ? `NSE:${escapeHtml(item.nse)} ` : ""}${item.bse ? `BSE:${escapeHtml(item.bse)}` : ""}
+                </div>
+              </td>
+              <td>₹${item.price.toLocaleString("en-IN")}</td>
+              <td>${item.days}d<br><span style="font-size:0.67rem;color:#64748b;">${item.matShort}</span></td>
+              <td class="pos-val">${item.simplePre.toFixed(2)}%</td>
+              <td class="pos-val">${item.simplePost.toFixed(2)}%</td>
+              <td>${item.xirrPre.toFixed(2)}%</td>
+              <td><button type="button" class="del-row-btn" data-del="${item.id}" title="Remove">×</button></td>
+            </tr>`
+          )
+          .join("");
+
+        el.comparisonContainer.innerHTML = `
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>NCD / SYMBOLS</th>
+                  <th>PRICE</th>
+                  <th>TENURE</th>
+                  <th>SIMPLE PRE</th>
+                  <th>SIMPLE POST</th>
+                  <th>XIRR PRE</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody>${rowsHtml}</tbody>
+            </table>
+          </div>`;
+      }
+
+      function escapeHtml(str) {
+        return String(str || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      el.addCompareBtn.addEventListener("click", () => {
+        if (!lastCalcResult) {
+          showToast("Enter valid NCD details first");
+          return;
+        }
+        const rawLabel = el.ncdSearch.value.trim();
+        const nse = el.nseSymbolInput.value.trim().toUpperCase();
+        const bse = el.bseSymbolInput.value.trim().toUpperCase();
+        const title = rawLabel || nse || (bse ? `BSE ${bse}` : `NCD @ ₹${lastCalcResult.price}`);
+
+        const entry = {
+          id: String(Date.now()),
+          title,
+          nse,
+          bse,
+          price: lastCalcResult.price,
+          qty: lastCalcResult.qty,
+          fv: lastCalcResult.fv,
+          coupon: lastCalcResult.couponRate,
+          freq: lastCalcResult.freq,
+          buyIso: toIsoDate(lastCalcResult.buyDate),
+          matIso: toIsoDate(lastCalcResult.matDate),
+          matShort: formatShortDate(lastCalcResult.matDate),
+          redemption: parseFloat(el.redemptionInput.value) || 1000,
+          brokerage: parseFloat(el.brokerageInput.value) || 0,
+          days: lastCalcResult.totalDays,
+          simplePre: lastCalcResult.simplePre,
+          simplePost: lastCalcResult.simplePost,
+          xirrPre: lastCalcResult.xirrPre,
+          xirrPost: lastCalcResult.xirrPost
+        };
+
+        comparisonList.push(entry);
+        saveComparisonList();
+        renderComparisonReport();
+        showToast("Added to Today's Comparison Report");
+      });
+
+      el.comparisonContainer.addEventListener("click", (e) => {
+        const delBtn = e.target.closest("[data-del]");
+        if (delBtn) {
+          e.stopPropagation();
+          const id = delBtn.dataset.del;
+          comparisonList = comparisonList.filter((item) => item.id !== id);
+          saveComparisonList();
+          renderComparisonReport();
+          showToast("Removed from report");
+          return;
+        }
+
+        const row = e.target.closest(".comp-row");
+        if (row) {
+          const item = comparisonList.find((x) => x.id === row.dataset.id);
+          if (item) {
+            el.ncdSearch.value = item.title;
+            el.nseSymbolInput.value = item.nse || "";
+            el.bseSymbolInput.value = item.bse || "";
+            el.priceInput.value = item.price;
+            el.qtyInput.value = item.qty;
+            el.faceValueInput.value = item.fv;
+            el.couponInput.value = item.coupon;
+            el.freqSelect.value = item.freq;
+            el.purchaseDateInput.value = item.buyIso;
+            el.maturityDateInput.value = item.matIso;
+            el.redemptionInput.value = item.redemption;
+            el.brokerageInput.value = item.brokerage;
+            renderAll();
+            window.scrollTo({ top: 0, behavior: "smooth" });
+            showToast(`Loaded ${item.title}`);
+          }
+        }
+      });
+
+      el.copyWaReportBtn.addEventListener("click", () => {
+        if (!comparisonList.length) {
+          showToast("Add at least 1 NCD to copy report");
+          return;
+        }
+        const sorted = [...comparisonList].sort((a, b) => b.simplePost - a.simplePost);
+        const todayStr = formatFullDate(new Date());
+        const lines = [
+          `*SAFENEST NCD Yield Comparison (${todayStr})*`,
+          `Actual/365 Secondary Market Yields:`,
+          ``
+        ];
+
+        sorted.forEach((item, idx) => {
+          const syms = [item.nse ? `NSE: ${item.nse}` : "", item.bse ? `BSE: ${item.bse}` : ""]
+            .filter(Boolean)
+            .join(" | ");
+          lines.push(
+            `*${idx + 1}. ${item.title}*${syms ? ` (${syms})` : ""}`,
+            `• Price: ₹${item.price.toLocaleString("en-IN")} | Tenure: ${item.days}d (Mat: ${item.matShort})`,
+            `• Simple Return: *${item.simplePre.toFixed(2)}% Pre-Tax* | *${item.simplePost.toFixed(2)}% Post-Tax*`,
+            `• XIRR (YTM): ${item.xirrPre.toFixed(2)}% Pre-Tax | ${item.xirrPost.toFixed(2)}% Post-Tax`,
+            ``
+          );
+        });
+
+        lines.push(`_Prepared via SAFENEST NCD Yield Meter • Anish Kumar K H (9495409683)_`);
+        const msg = lines.join("\n");
+        navigator.clipboard?.writeText(msg);
+        showToast("WhatsApp comparison report copied!");
+      });
+
+      el.exportCsvBtn.addEventListener("click", () => {
+        if (!comparisonList.length) {
+          showToast("Add at least 1 NCD to export CSV");
+          return;
+        }
+        const sorted = [...comparisonList].sort((a, b) => b.simplePost - a.simplePost);
+        const headers = [
+          "Rank",
+          "NCD Name / ISIN",
+          "NSE Symbol",
+          "BSE Symbol",
+          "Price (INR)",
+          "Purchase Date",
+          "Maturity Date",
+          "Days",
+          "Simple Pre-Tax (%)",
+          "Simple Post-Tax (%)",
+          "XIRR Pre-Tax (%)",
+          "XIRR Post-Tax (%)"
+        ];
+        const rows = sorted.map((item, i) => [
+          i + 1,
+          `"${String(item.title).replace(/"/g, '""')}"`,
+          `"${item.nse || ""}"`,
+          `"${item.bse || ""}"`,
+          item.price,
+          item.buyIso,
+          item.matIso,
+          item.days,
+          item.simplePre.toFixed(2),
+          item.simplePost.toFixed(2),
+          item.xirrPre.toFixed(2),
+          item.xirrPost.toFixed(2)
+        ]);
+        const csv = [headers.join(","), ...rows.map((r) => r.join(","))].join("\n");
+        const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = `SAFENEST_NCD_Report_${toIsoDate(new Date())}.csv`;
+        a.click();
+        URL.revokeObjectURL(url);
+        showToast("CSV report downloaded");
+      });
+
+      el.clearCompareBtn.addEventListener("click", () => {
+        if (!comparisonList.length) return;
+        comparisonList = [];
+        saveComparisonList();
+        renderComparisonReport();
+        showToast("Comparison list cleared");
+      });
+
+      // Reset Button
+      el.resetBtn.addEventListener("click", () => {
+        const todayIso = toIsoDate(new Date());
+        el.ncdSearch.value = "";
+        el.nseSymbolInput.value = "";
+        el.bseSymbolInput.value = "";
+        priceMode = "dirty";
+        el.modeDirtyBtn.classList.add("active");
+        el.modeCleanBtn.classList.remove("active");
+        el.priceInput.value = "1000";
+        el.qtyInput.value = "1";
+        el.faceValueInput.value = "1000";
+        el.couponInput.value = "0";
+        el.freqSelect.value = "cumulative";
+        el.purchaseDateInput.value = todayIso;
+        el.maturityDateInput.value = "";
+        el.redemptionInput.value = "1000";
+        el.brokerageInput.value = "0";
+        el.slabSelect.value = "20";
+        el.cgModeSelect.value = "auto";
+        renderAll();
+        showToast("Reset to today's date");
+      });
+
+      // Live recalculation on all inputs
+      [
+        el.priceInput,
+        el.qtyInput,
+        el.faceValueInput,
+        el.couponInput,
+        el.freqSelect,
+        el.purchaseDateInput,
+        el.maturityDateInput,
+        el.redemptionInput,
+        el.brokerageInput,
+        el.nseSymbolInput,
+        el.bseSymbolInput,
+        el.slabSelect,
+        el.cgModeSelect
+      ].forEach((input) => {
+        input.addEventListener("input", renderAll);
+        input.addEventListener("change", renderAll);
+      });
+
+      // Register Service Worker
+      if ("serviceWorker" in navigator) {
+        navigator.serviceWorker.register("sw.js").catch(() => {});
+      }
+
+      // Initial render
+      updateIsinCountBadge();
+      renderComparisonReport();
+      renderAll();
     })();
   </script>
 </body>
