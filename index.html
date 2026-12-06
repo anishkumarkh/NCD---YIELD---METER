@@ -84,13 +84,12 @@
       justify-content: center;
     }
 
-        .brand-logo-wrap img {
+    .brand-logo-wrap img {
       width: 100%;
       height: 100%;
       object-fit: contain;
       display: block;
     }
-
 
     .title-block h1 {
       font-size: 1.12rem;
@@ -906,6 +905,7 @@
           type="text"
           id="ncdSearch"
           autocomplete="off"
+          oninput="this.value = this.value.toUpperCase()"
           placeholder="e.g., INE477L07AO7 or IIFL Home Finance"
         />
         <div class="isin-suggestions" id="isinSuggestions"></div>
@@ -1024,11 +1024,11 @@
       <div class="grid-2">
         <div class="field">
           <label for="nseSymbolInput">NSE Symbol <span class="hint">Separate</span></label>
-          <input type="text" id="nseSymbolInput" placeholder="e.g., IIFL-N6" />
+          <input type="text" id="nseSymbolInput" oninput="this.value = this.value.toUpperCase()" placeholder="e.g., IIFL-N6" />
         </div>
         <div class="field">
           <label for="bseSymbolInput">BSE Symbol / Code <span class="hint">Separate</span></label>
-          <input type="text" id="bseSymbolInput" placeholder="e.g., 938452" />
+          <input type="text" id="bseSymbolInput" oninput="this.value = this.value.toUpperCase()" placeholder="e.g., 938452" />
         </div>
       </div>
     </section>
@@ -1812,14 +1812,14 @@
       }
 
       function applyIsinRecord(rec) {
-        el.ncdSearch.value = rec.name ? `${rec.name} (${rec.isin})` : rec.isin;
+        el.ncdSearch.value = (rec.name ? `${rec.name} (${rec.isin})` : rec.isin).toUpperCase();
         if (rec.faceValue) el.faceValueInput.value = rec.faceValue;
         if (rec.coupon !== undefined) el.couponInput.value = rec.coupon;
         if (rec.freq) el.freqSelect.value = rec.freq;
         if (rec.maturityDate) el.maturityDateInput.value = rec.maturityDate;
         if (rec.redemption) el.redemptionInput.value = rec.redemption;
-        el.nseSymbolInput.value = rec.nse || "";
-        el.bseSymbolInput.value = rec.bse || "";
+        el.nseSymbolInput.value = (rec.nse || "").toUpperCase();
+        el.bseSymbolInput.value = (rec.bse || "").toUpperCase();
         // Set purchase date to today if currently blank
         if (!el.purchaseDateInput.value) {
           el.purchaseDateInput.value = toIsoDate(new Date());
